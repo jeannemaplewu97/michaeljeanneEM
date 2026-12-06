@@ -1,0 +1,1757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maple_吴 EXPERT MATH</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- KaTeX for crisp LaTeX mathematical rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #ffffff;
+      color: #1f1f1f;
+    }
+    .katex {
+      font-size: 1.04em;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #d1d5db;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #9ca3af;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-white text-[#1f1f1f] antialiased selection:bg-[#a8c7fa]/40">
+
+  <!-- Centered Quiz Canvas Shell -->
+  <div class="w-full max-w-[840px] mx-auto flex-1 flex flex-col px-4 sm:px-8 pt-6 pb-8">
+
+    <!-- ===================================================================== -->
+    <!-- 1. START SCREEN: 4-TOPIC SELECTION GRID                               -->
+    <!-- ===================================================================== -->
+    <section id="startScreenView" class="flex-1 flex flex-col justify-center py-4">
+      <div class="mb-7">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#f1f3f4] text-[#444746] text-[12.5px] font-medium mb-3">
+          <span>Maple_吴 EXPERT MATH</span>
+          <span>•</span>
+          <span>20 Questions per Topic</span>
+        </div>
+        <h1 class="text-[26px] sm:text-[32px] font-semibold text-[#1f1f1f] tracking-[-0.02em] leading-tight">
+          Maple_吴 EXPERT MATH
+        </h1>
+        <p class="text-[15px] text-[#444746] mt-2 leading-relaxed">
+          Choose one of the four conic sections below to launch a 10-question practice set. At the end of any round, you can extend your session with 10 more unique questions.
+        </p>
+      </div>
+
+      <!-- 2x2 Topic Cards Grid -->
+      <div id="topicCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <!-- Populated dynamically from embedded JSON -->
+      </div>
+
+      <div class="mt-7 pt-5 border-t border-[#e0e3e7] flex flex-wrap items-center justify-between gap-3 text-[13px] text-[#5f6368]">
+        <span>Includes Indonesian exam terminology &amp; step-by-step rationales</span>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 2. ACTIVE QUIZ & SUMMARY SHELL                                        -->
+    <!-- ===================================================================== -->
+    <div id="quizShellView" class="hidden flex-1 flex-col">
+
+      <!-- Top Header Bar -->
+      <header class="flex items-center justify-between gap-4 pb-4">
+        <div class="min-w-0">
+          <p class="text-[11.5px] font-semibold uppercase tracking-wider text-[#5f6368]">
+            Maple_吴 EXPERT MATH
+          </p>
+          <h1 id="activeTopicTitle" class="text-[17px] sm:text-[19px] font-medium text-[#1f1f1f] tracking-[-0.01em] truncate">
+            Circle (Lingkaran)
+          </h1>
+          <p id="activeBatchSubtitle" class="text-[12px] text-[#5f6368] mt-0.5">
+            Set 1 • Questions 1–10 of 20
+          </p>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button
+            id="changeTopicTopBtn"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[13px] font-medium text-[#444746] hover:bg-[#f1f3f4] transition cursor-pointer"
+            title="Change Topic"
+          >
+            <span>Change Topic</span>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Segmented Progress & Score Strip -->
+      <section aria-label="Quiz progress" class="flex flex-wrap sm:flex-nowrap items-center gap-3 pb-7">
+        <div id="segmentBar" class="flex-1 grid grid-cols-10 gap-1.5 min-w-[200px]">
+          <!-- 10 Segments populated dynamically -->
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0 ml-auto sm:ml-0">
+          <span id="progressCounter" class="text-[13px] font-medium text-[#444746] tabular-nums pr-1">
+            1 / 10
+          </span>
+          <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#fce8e6] text-[#8c1d18] text-[12px] font-semibold tabular-nums">
+            <svg class="w-3 h-3 stroke-[2.5]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+            <span id="wrongCountBadge">0</span>
+          </span>
+          <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#e6f4ea] text-[#0f5223] text-[12px] font-semibold tabular-nums">
+            <svg class="w-3 h-3 stroke-[2.5]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12" />
+            </svg>
+            <span id="correctCountBadge">0</span>
+          </span>
+        </div>
+      </section>
+
+      <!-- Main Question View -->
+      <main id="quizMainView" class="flex-1 flex flex-col">
+        <div class="mb-5">
+          <div id="questionLabel" class="text-[14px] font-semibold text-[#1f1f1f] mb-2">
+            Question 1
+          </div>
+          <div id="questionPrompt" class="text-[15.5px] sm:text-[16.5px] font-normal text-[#1f1f1f] leading-[1.6]">
+            <!-- Prompt text -->
+          </div>
+        </div>
+
+        <!-- 4 Rounded-Rectangle Option Cards -->
+        <div id="optionsList" class="space-y-3" role="radiogroup" aria-label="Answer options">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- Hint Toggle & Expand All Rationales Controls -->
+        <div class="mt-4 flex flex-wrap items-center justify-between gap-2">
+          <button
+            id="hintToggleBtn"
+            type="button"
+            class="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#444746] hover:text-[#1f1f1f] py-1.5 px-2.5 -ml-2.5 rounded-lg hover:bg-[#f1f3f4] transition cursor-pointer"
+          >
+            <svg class="w-4 h-4 text-[#5f6368]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 18h6" />
+              <path d="M10 22h4" />
+              <path d="M12 2a7 7 0 0 0-4 12.75c.64.54 1 1.33 1 2.17V17h6v-.08c0-.84.36-1.63 1-2.17A7 7 0 0 0 12 2z" />
+            </svg>
+            <span id="hintToggleLabel">Show Hint</span>
+          </button>
+
+          <button
+            id="toggleAllRationalesBtn"
+            type="button"
+            class="hidden text-[13px] font-medium text-[#1a73e8] hover:bg-[#e8f0fe] py-1.5 px-3 rounded-lg transition cursor-pointer"
+          >
+            Show all option explanations
+          </button>
+        </div>
+
+        <div id="hintBox" class="hidden mt-2 rounded-2xl bg-[#f8f9fa] border border-[#e0e3e7] px-4 py-3 text-[13.5px] text-[#3c4043] leading-relaxed">
+          <span class="font-semibold text-[#1f1f1f] mr-1">Hint:</span>
+          <span id="hintText"></span>
+        </div>
+      </main>
+
+      <!-- =================================================================== -->
+      <!-- 3. SCORE SUMMARY & EXTEND PRACTICE SCREEN                           -->
+      <!-- =================================================================== -->
+      <section id="summaryView" class="hidden flex-1 flex-col">
+        <div class="rounded-3xl bg-[#f8f9fa] border border-[#e0e3e7] p-5 sm:p-7 mb-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[#e0e3e7]">
+            <div>
+              <p id="summaryTopicTag" class="text-[13px] font-medium text-[#5f6368] mb-1">
+                Round Summary
+              </p>
+              <h2 class="text-2xl font-semibold text-[#1f1f1f]">Score Summary</h2>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="px-4 py-2.5 rounded-2xl bg-white border border-[#e0e3e7] text-center">
+                <div id="summaryScoreText" class="text-xl font-bold text-[#1f1f1f] tabular-nums">0 / 10</div>
+                <div class="text-[11px] text-[#5f6368]">Score</div>
+              </div>
+              <div class="px-4 py-2.5 rounded-2xl bg-[#e6f4ea] text-[#0f5223] text-center">
+                <div id="summaryAccuracyText" class="text-xl font-bold tabular-nums">0%</div>
+                <div class="text-[11px]">Accuracy</div>
+              </div>
+            </div>
+          </div>
+
+          <p id="summaryMessage" class="text-[14px] text-[#3c4043] mt-4 mb-5 leading-relaxed">
+            Click any question below to jump back and review its step-by-step explanation.
+          </p>
+
+          <!-- Prominent Extend Practice & Navigation Actions -->
+          <div class="flex flex-wrap items-center gap-3 pb-6 mb-6 border-b border-[#e0e3e7]">
+            <button
+              id="extendPracticeBtn"
+              type="button"
+              class="px-5 py-2.5 rounded-full bg-[#a8c7fa] hover:bg-[#91b8f9] text-[#041e49] text-[14px] font-semibold transition cursor-pointer inline-flex items-center gap-2"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="5" x2="12" y2="19" />
+                <line x1="5" y1="12" x2="19" y2="12" />
+              </svg>
+              <span id="extendPracticeLabel">Extend Practice (+10 New Questions)</span>
+            </button>
+
+            <button
+              id="chooseAnotherTopicBtn"
+              type="button"
+              class="px-5 py-2.5 rounded-full bg-white hover:bg-[#f1f3f4] border border-[#dadce0] text-[#1f1f1f] text-[14px] font-medium transition cursor-pointer"
+            >
+              Choose Another Topic
+            </button>
+
+            <button
+              id="returnToQuestionsBtn"
+              type="button"
+              class="px-4 py-2.5 rounded-full text-[#444746] hover:bg-[#f1f3f4] text-[14px] font-medium transition cursor-pointer ml-auto"
+            >
+              Back to questions
+            </button>
+          </div>
+
+          <!-- Clickable Review List of Questions 1–10 -->
+          <div id="summaryReviewList" class="space-y-2">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom Navigation Bar -->
+      <footer id="bottomNavBar" class="pt-8 mt-auto flex items-center justify-between gap-4">
+        <button
+          id="summaryLinkBtn"
+          type="button"
+          class="text-[14px] font-medium text-[#1f1f1f] hover:underline underline-offset-4 cursor-pointer"
+        >
+          Back to score summary
+        </button>
+
+        <div class="flex items-center gap-2.5">
+          <button
+            id="backBtn"
+            type="button"
+            class="px-6 py-2.5 rounded-full bg-[#e3e3e3] hover:bg-[#d5d5d5] disabled:bg-[#f1f3f4] disabled:text-[#9aa0a6] disabled:pointer-events-none text-[#1f1f1f] text-[14px] font-medium transition cursor-pointer"
+          >
+            Back
+          </button>
+          <button
+            id="nextBtn"
+            type="button"
+            class="px-6 py-2.5 rounded-full bg-[#a8c7fa] hover:bg-[#91b8f9] text-[#041e49] text-[14px] font-medium transition cursor-pointer"
+          >
+            Next
+          </button>
+        </div>
+      </footer>
+
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div
+    id="toastBanner"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-[#1f1f1f] text-white text-[13px] font-medium shadow-lg opacity-0 pointer-events-none transition-opacity duration-200"
+  >
+    Copied to clipboard
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- 4. EMBEDDED 80-QUESTION JSON DATASET (20 PER TOPIC)                     -->
+  <!-- ======================================================================= -->
+  <script id="quiz-data" type="application/json">
+  {
+    "title": "Maple_吴 EXPERT MATH",
+    "subtitle": "Conic Sections Mastery Hub",
+    "topics": {
+      "circle": {
+        "id": "circle",
+        "name": "Circle (Lingkaran)",
+        "shortName": "Circle",
+        "indonesianName": "Lingkaran",
+        "description": "Center, radius, point/line position, tangent lines",
+        "formulaTag": "(x - h)^2 + (y - k)^2 = r^2",
+        "questions": [
+          {
+            "id": 1,
+            "prompt": "The coordinates of the center (<em>titik pusat</em>) and the length of the radius (<em>jari-jari</em>) of the circle $2x^2 + 2y^2 + 8x - 16y - 32 = 0$ are ....",
+            "hint": "Divide the entire equation by $2$ first so $x^2$ and $y^2$ have coefficient $1$, then use center $(-\\frac{A}{2}, -\\frac{B}{2})$ and $r = \\sqrt{h^2 + k^2 - C}$.",
+            "options": [
+              { "label": "A", "text": "$(4, -8)$ and $12$", "isCorrect": false, "rationale": "Incorrect. You forgot to divide the equation by $2$ before finding the center and radius." },
+              { "label": "B", "text": "$(2, -4)$ and $6$", "isCorrect": false, "rationale": "Incorrect. Dividing by $2$ gives $x^2 + y^2 + 4x - 8y - 16 = 0$, so the center has opposite signs: $(-2, 4)$." },
+              { "label": "C", "text": "$(-2, 4)$ and $6$", "isCorrect": true, "rationale": "Dividing by $2$ gives $x^2 + y^2 + 4x - 8y - 16 = 0$. The center is $(-\\frac{4}{2}, -\\frac{-8}{2}) = (-2, 4)$, and the radius is $r = \\sqrt{(-2)^2 + 4^2 - (-16)} = \\sqrt{36} = 6$." },
+              { "label": "D", "text": "$(-2, 4)$ and $36$", "isCorrect": false, "rationale": "Incorrect. $(-2, 4)$ is the right center, but $36$ is $r^2$; taking the square root yields $r = 6$." }
+            ]
+          },
+          {
+            "id": 2,
+            "prompt": "Given that point $P(3, m)$ lies inside (<em>di dalam</em>) the circle $(x - 6)^2 + (y - 3)^2 = 25$. The values of $m$ that satisfy this condition are ....",
+            "hint": "Substitute $(3, m)$ into $(x - 6)^2 + (y - 3)^2 < 25$ and solve the inequality.",
+            "options": [
+              { "label": "A", "text": "$-7 < m < 1$", "isCorrect": false, "rationale": "Incorrect. This solves $(m + 3)^2 < 16$ instead of $(m - 3)^2 < 16$." },
+              { "label": "B", "text": "$-1 < m < 7$", "isCorrect": true, "rationale": "Inside the circle means $(3 - 6)^2 + (m - 3)^2 < 25 \\Rightarrow 9 + (m - 3)^2 < 25 \\Rightarrow (m - 3)^2 < 16 \\Rightarrow -4 < m - 3 < 4 \\Rightarrow -1 < m < 7$." },
+              { "label": "C", "text": "$1 < m < 7$", "isCorrect": false, "rationale": "Incorrect. The lower bound is $m - 3 > -4 \\Rightarrow m > -1$, not $m > 1$." },
+              { "label": "D", "text": "$m < -1$ or $m > 7$", "isCorrect": false, "rationale": "Incorrect. That inequality describes points lying outside (<em>di luar</em>) the circle ($> 25$)." }
+            ]
+          },
+          {
+            "id": 3,
+            "prompt": "A circle is centered at $(3, -2)$ and has a radius (<em>jari-jari</em>) of $6$. One of the equations of the tangent line (<em>garis singgung</em>) to the circle that is parallel (<em>sejajar</em>) to the line $12x - 5y - 4 = 0$ is ....",
+            "hint": "A parallel line has the form $12x - 5y + c = 0$, and its perpendicular distance from the center $(3, -2)$ must equal $r = 6$.",
+            "options": [
+              { "label": "A", "text": "$12x - 5y + 32 = 0$", "isCorrect": true, "rationale": "Setting distance from $(3, -2)$ to $12x - 5y + c = 0$ equal to $6$: $\\frac{|12(3) - 5(-2) + c|}{\\sqrt{12^2 + (-5)^2}} = 6 \\Rightarrow \\frac{|46 + c|}{13} = 6 \\Rightarrow |46 + c| = 78$, giving $c = 32$ or $c = -124$. Thus $12x - 5y + 32 = 0$." },
+              { "label": "B", "text": "$12x - 5y + 6 = 0$", "isCorrect": false, "rationale": "Incorrect. You used the radius $6$ directly as $c$ instead of multiplying by $\\sqrt{12^2 + (-5)^2} = 13$." },
+              { "label": "C", "text": "$12x - 5y - 12 = 0$", "isCorrect": false, "rationale": "Incorrect. The distance from $(3, -2)$ to this line is $\\frac{34}{13} \\neq 6$." },
+              { "label": "D", "text": "$12x - 5y - 32 = 0$", "isCorrect": false, "rationale": "Incorrect. Solving $|46 + c| = 78$ yields $c = +32$ and $c = -124$, not $-32$." }
+            ]
+          },
+          {
+            "id": 4,
+            "prompt": "A circle has diameter (<em>diameter</em>) $AB$ with endpoints $A(5, -2)$ and $B(-3, -4)$. The equation of the circle is ....",
+            "hint": "Find the midpoint of $AB$ for the center $(h, k)$, then compute $r^2 = (x_A - h)^2 + (y_A - k)^2$.",
+            "options": [
+              { "label": "A", "text": "$(x + 1)^2 + (y + 3)^2 = 17$", "isCorrect": false, "rationale": "Incorrect. The midpoint $x$-coordinate is $\\frac{5 + (-3)}{2} = +1$, so the term is $(x - 1)^2$." },
+              { "label": "B", "text": "$(x - 1)^2 + (y + 3)^2 = 17$", "isCorrect": true, "rationale": "The center is the midpoint of $AB$: $(\\frac{5 - 3}{2}, \\frac{-2 - 4}{2}) = (1, -3)$. Then $r^2 = (5 - 1)^2 + (-2 - (-3))^2 = 16 + 1 = 17$, giving $(x - 1)^2 + (y + 3)^2 = 17$." },
+              { "label": "C", "text": "$(x - 1)^2 + (y + 3)^2 = 68$", "isCorrect": false, "rationale": "Incorrect. $68$ is the diameter squared $AB^2$; the radius squared is $\\frac{68}{4} = 17$." },
+              { "label": "D", "text": "$(x - 3)^2 + (y + 1)^2 = 17$", "isCorrect": false, "rationale": "Incorrect. The $x$ and $y$ coordinates of the center $(1, -3)$ were swapped." }
+            ]
+          },
+          {
+            "id": 5,
+            "prompt": "Given the circle $L: x^2 + y^2 + 5x - 3y - 8 = 0$. Which of the following points lies outside (<em>di luar</em>) circle $L$?",
+            "hint": "Substitute each point into $K = x^2 + y^2 + 5x - 3y - 8$. A point lies outside when $K > 0$.",
+            "options": [
+              { "label": "A", "text": "$(-5, 4)$", "isCorrect": false, "rationale": "Incorrect. Substituting $(-5, 4)$ gives $25 + 16 - 25 - 12 - 8 = -4 < 0$ (inside)." },
+              { "label": "B", "text": "$(0, 4)$", "isCorrect": false, "rationale": "Incorrect. Substituting $(0, 4)$ gives $0 + 16 + 0 - 12 - 8 = -4 < 0$ (inside)." },
+              { "label": "C", "text": "$(1, 2)$", "isCorrect": false, "rationale": "Incorrect. Substituting $(1, 2)$ gives $1 + 4 + 5 - 6 - 8 = -4 < 0$ (inside)." },
+              { "label": "D", "text": "$(2, 1)$", "isCorrect": true, "rationale": "Substituting $(2, 1)$ gives $2^2 + 1^2 + 5(2) - 3(1) - 8 = 4 + 1 + 10 - 3 - 8 = 4 > 0$. Since $K > 0$, $(2, 1)$ lies outside circle $L$." }
+            ]
+          },
+          {
+            "id": 6,
+            "prompt": "A circle is centered at the origin $O(0, 0)$ and is tangent to (<em>menyinggung</em>) the line $y = -7$. The equation of the circle is ....",
+            "hint": "The radius equals the perpendicular distance from $(0, 0)$ to the horizontal line $y = -7$.",
+            "options": [
+              { "label": "A", "text": "$x^2 + y^2 = 7$", "isCorrect": false, "rationale": "Incorrect. In $x^2 + y^2 = r^2$, the right-hand side must be $r^2 = 7^2 = 49$." },
+              { "label": "B", "text": "$x^2 + (y + 7)^2 = 49$", "isCorrect": false, "rationale": "Incorrect. The center of the circle is $O(0, 0)$, not $(0, -7)$." },
+              { "label": "C", "text": "$x^2 + y^2 = 49$", "isCorrect": true, "rationale": "With center $O(0, 0)$ and tangent line $y = -7$, the radius is $r = |0 - (-7)| = 7$. Hence $x^2 + y^2 = 7^2 = 49$." },
+              { "label": "D", "text": "$x^2 + y^2 = -49$", "isCorrect": false, "rationale": "Incorrect. Radius squared $r^2 = (-7)^2 = +49$ is always positive." }
+            ]
+          },
+          {
+            "id": 7,
+            "prompt": "Given that point $A(2, -5)$ lies on the circle $x^2 + y^2 - 2x + 6y + 5 = 0$. The equation of the tangent line (<em>garis singgung</em>) passing through point $A$ is ....",
+            "hint": "Use the splitting rule (<em>bagi adil</em>) at $(2, -5)$: $x_1x + y_1y - (x + x_1) + 3(y + y_1) + 5 = 0$.",
+            "options": [
+              { "label": "A", "text": "$x + 2y + 12 = 0$", "isCorrect": false, "rationale": "Incorrect. Check the signs when simplifying $-5y + 3y = -2y$ and $-2 - 15 + 5 = -12$." },
+              { "label": "B", "text": "$x - 2y - 12 = 0$", "isCorrect": true, "rationale": "Applying the splitting rule at $A(2, -5)$: $2x - 5y - 1(x + 2) + 3(y - 5) + 5 = 0 \\Rightarrow 2x - 5y - x - 2 + 3y - 15 + 5 = 0 \\Rightarrow x - 2y - 12 = 0$." },
+              { "label": "C", "text": "$x - 2y - 6 = 0$", "isCorrect": false, "rationale": "Incorrect. You omitted the constant term $+5$ from the circle equation." },
+              { "label": "D", "text": "$2x - 5y + 5 = 0$", "isCorrect": false, "rationale": "Incorrect. You forgot to split the linear terms $-2x + 6y$." }
+            ]
+          },
+          {
+            "id": 8,
+            "prompt": "One of the equations of the tangent line (<em>garis singgung</em>) to the circle $x^2 + y^2 = 20$ that is perpendicular (<em>tegak lurus</em>) to the line $2x - y - 6 = 0$ is ....",
+            "hint": "The slope of $2x - y - 6 = 0$ is $2$, so the perpendicular slope is $m = -\\frac{1}{2}$. Use $y = mx \\pm r\\sqrt{m^2 + 1}$.",
+            "options": [
+              { "label": "A", "text": "$x + 2y - 10 = 0$", "isCorrect": true, "rationale": "Perpendicular slope $m = -\\frac{1}{2}$ and $r = \\sqrt{20} = 2\\sqrt{5}$. Then $y = -\\frac{1}{2}x \\pm 2\\sqrt{5}\\sqrt{\\frac{1}{4} + 1} = -\\frac{1}{2}x \\pm 5$. Multiplying by $2$ gives $x + 2y - 10 = 0$." },
+              { "label": "B", "text": "$2x - y - 10 = 0$", "isCorrect": false, "rationale": "Incorrect. This line has slope $2$, making it parallel rather than perpendicular to $2x - y - 6 = 0$." },
+              { "label": "C", "text": "$x + 2y - 5 = 0$", "isCorrect": false, "rationale": "Incorrect. When multiplying $y = -\\frac{1}{2}x + 5$ by $2$, remember to multiply $5$ by $2$ as well." },
+              { "label": "D", "text": "$x + 2y - 50 = 0$", "isCorrect": false, "rationale": "Incorrect. You used $r = 20$ instead of $r = \\sqrt{20}$." }
+            ]
+          },
+          {
+            "id": 9,
+            "prompt": "The equations of the tangent lines (<em>garis singgung</em>) to the circle $x^2 + y^2 = 4$ passing through the external point $(2, 4)$ are ....",
+            "hint": "Find the polar line (<em>garis kutub</em>) $2x + 4y = 4$ and intersect it with $x^2 + y^2 = 4$ to locate both tangency points.",
+            "options": [
+              { "label": "A", "text": "$x = 2$ and $4x + 3y = 20$", "isCorrect": false, "rationale": "Incorrect. The distance from $(0,0)$ to $4x + 3y = 20$ is $4 \\neq 2$." },
+              { "label": "B", "text": "$y = 4$ and $3x - 4y + 10 = 0$", "isCorrect": false, "rationale": "Incorrect. $y = 4$ is at distance $4$ from $(0,0)$, whereas the radius is $r = 2$." },
+              { "label": "C", "text": "$x = 2$ and $3x - 4y + 10 = 0$", "isCorrect": true, "rationale": "The polar line is $2x + 4y = 4 \\Rightarrow x = 2 - 2y$. Substituting into $x^2 + y^2 = 4$ gives $(2 - 2y)^2 + y^2 = 4 \\Rightarrow 5y^2 - 8y = 0$, giving tangency points $(2, 0)$ (tangent $x = 2$) and $(-\\frac{6}{5}, \\frac{8}{5})$ (tangent $3x - 4y + 10 = 0$)." },
+              { "label": "D", "text": "$2x + 4y = 4$ and $x = 2$", "isCorrect": false, "rationale": "Incorrect. $2x + 4y = 4$ is the polar line (<em>garis kutub</em>) joining the two tangency points, not a tangent line." }
+            ]
+          },
+          {
+            "id": 10,
+            "prompt": "Given two circles $L_1: x^2 + y^2 - 6x + 2y + 6 = 0$ and $L_2: x^2 + y^2 = 16$. What is the relative position (<em>kedudukan</em>) of the two circles?",
+            "hint": "Compare the distance between centers $d = |P_1P_2|$ with $|r_1 - r_2|$ and $r_1 + r_2$.",
+            "options": [
+              { "label": "A", "text": "Completely separate (<em>saling lepas</em>) because $d > r_1 + r_2$", "isCorrect": false, "rationale": "Incorrect. Here $d = \\sqrt{10} \\approx 3.16 < r_1 + r_2 = 6$." },
+              { "label": "B", "text": "Externally tangent (<em>bersinggungan luar</em>) because $d = r_1 + r_2$", "isCorrect": false, "rationale": "Incorrect. External tangency requires $d = 6$, whereas $d = \\sqrt{10}$." },
+              { "label": "C", "text": "Intersecting at two distinct points (<em>berpotongan di dua titik</em>)", "isCorrect": true, "rationale": "$L_1$ has center $P_1(3, -1)$ and $r_1 = \\sqrt{9 + 1 - 6} = 2$. $L_2$ has center $P_2(0, 0)$ and $r_2 = 4$. The center distance is $d = \\sqrt{3^2 + (-1)^2} = \\sqrt{10} \\approx 3.16$. Since $|r_1 - r_2| = 2 < \\sqrt{10} < 6 = r_1 + r_2$, the circles intersect at two points." },
+              { "label": "D", "text": "Internally tangent (<em>bersinggungan dalam</em>) because $d = |r_1 - r_2|$", "isCorrect": false, "rationale": "Incorrect. Internal tangency requires $d = |2 - 4| = 2$." }
+            ]
+          },
+          {
+            "id": 11,
+            "prompt": "A circle is centered at $P(3, -2)$ and passes through the point $(6, 2)$. The general form of the equation of the circle is ....",
+            "hint": "Compute $r^2 = (6 - 3)^2 + (2 - (-2))^2$, then expand $(x - 3)^2 + (y + 2)^2 = r^2$.",
+            "options": [
+              { "label": "A", "text": "$x^2 + y^2 - 6x + 4y - 12 = 0$", "isCorrect": true, "rationale": "The radius squared is $r^2 = (6 - 3)^2 + (2 + 2)^2 = 9 + 16 = 25$. Expanding $(x - 3)^2 + (y + 2)^2 = 25$ gives $x^2 - 6x + 9 + y^2 + 4y + 4 - 25 = 0 \\Rightarrow x^2 + y^2 - 6x + 4y - 12 = 0$." },
+              { "label": "B", "text": "$x^2 + y^2 - 6x + 4y + 12 = 0$", "isCorrect": false, "rationale": "Incorrect. $9 + 4 - 25 = -12$, not $+12$." },
+              { "label": "C", "text": "$x^2 + y^2 + 6x - 4y - 12 = 0$", "isCorrect": false, "rationale": "Incorrect. The center is $(3, -2)$, which gives $-6x + 4y$ in expanded form." },
+              { "label": "D", "text": "$x^2 + y^2 - 6x + 4y - 38 = 0$", "isCorrect": false, "rationale": "Incorrect. You added $9 + 4 + 25 = 38$ instead of subtracting $25$." }
+            ]
+          },
+          {
+            "id": 12,
+            "prompt": "Given the circle $L: (x - 3)^2 + (y + 1)^2 = 20$ and the line $g: 2x - y + k = 0$. If line $g$ is tangent to (<em>menyinggung</em>) circle $L$, the values of $k$ are ....",
+            "hint": "Set the perpendicular distance from center $(3, -1)$ to $2x - y + k = 0$ equal to $r = \\sqrt{20}$.",
+            "options": [
+              { "label": "A", "text": "$k = 3$ or $k = -17$", "isCorrect": true, "rationale": "Distance from $(3, -1)$ to $2x - y + k = 0$ equals $\\sqrt{20}$: $\\frac{|2(3) - (-1) + k|}{\\sqrt{2^2 + (-1)^2}} = \\sqrt{20} \\Rightarrow \\frac{|7 + k|}{\\sqrt{5}} = 2\\sqrt{5} \\Rightarrow |7 + k| = 10$. Thus $7 + k = 10 \\Rightarrow k = 3$ or $7 + k = -10 \\Rightarrow k = -17$." },
+              { "label": "B", "text": "$k = -3$ or $k = 17$", "isCorrect": false, "rationale": "Incorrect. Check the signs in $7 + k = \\pm 10$." },
+              { "label": "C", "text": "$k = 13$ or $k = -27$", "isCorrect": false, "rationale": "Incorrect. You used $2(3) + 1 = 7$, not $2(3) - 1 = 5$ in the numerator." },
+              { "label": "D", "text": "$k = 5$ or $k = -15$", "isCorrect": false, "rationale": "Incorrect. Notice $2(3) - (-1) = 6 + 1 = 7$, not $5$." }
+            ]
+          },
+          {
+            "id": 13,
+            "prompt": "Which of the following lines does NOT intersect (<em>tidak berpotongan dengan</em>) the circle $x^2 + y^2 + 2x - 4y - 3 = 0$?",
+            "hint": "Find the center $(-1, 2)$ and radius $r = \\sqrt{8} = 2\\sqrt{2}$. A line does not intersect if its perpendicular distance from the center is greater than $r$.",
+            "options": [
+              { "label": "A", "text": "$y = x + 7$", "isCorrect": false, "rationale": "Incorrect. The center is $(-1, 2)$ and $r = \\sqrt{1 + 4 + 3} = 2\\sqrt{2}$. The distance to $x - y + 7 = 0$ is $\\frac{|-1 - 2 + 7|}{\\sqrt{2}} = 2\\sqrt{2} = r$, so this line is tangent (intersects at 1 point)." },
+              { "label": "B", "text": "$y = 1 - x$", "isCorrect": false, "rationale": "Incorrect. The distance from center $(-1, 2)$ to $x + y - 1 = 0$ is $\\frac{|-1 + 2 - 1|}{\\sqrt{2}} = 0 < r$, so this line passes directly through the center." },
+              { "label": "C", "text": "$x = 2 + 2y$", "isCorrect": true, "rationale": "Rewriting as $x - 2y - 2 = 0$, the distance from center $(-1, 2)$ is $d = \\frac{|-1 - 2(2) - 2|}{\\sqrt{1^2 + (-2)^2}} = \\frac{7}{\\sqrt{5}} \\approx 3.13$. Since $d > r = \\sqrt{8} \\approx 2.83$, this line does not intersect the circle." },
+              { "label": "D", "text": "$y = x + 3$", "isCorrect": false, "rationale": "Incorrect. The distance from $(-1, 2)$ to $x - y + 3 = 0$ is $\\frac{|-1 - 2 + 3|}{\\sqrt{2}} = 0 < r$, so it intersects at two points." }
+            ]
+          },
+          {
+            "id": 14,
+            "prompt": "A circle has center $A(-3, 2)$ and diameter (<em>diameter</em>) $8$. What is the position of point $B(1, -2)$ relative to this circle?",
+            "hint": "With diameter $8$, the radius is $r = 4$ ($r^2 = 16$). Compare the squared distance $AB^2$ with $r^2$.",
+            "options": [
+              { "label": "A", "text": "Inside the circle (<em>di dalam lingkaran</em>)", "isCorrect": false, "rationale": "Incorrect. Inside requires $AB^2 < 16$." },
+              { "label": "B", "text": "On the circle (<em>pada lingkaran</em>)", "isCorrect": false, "rationale": "Incorrect. On the circle requires $AB^2 = 16$." },
+              { "label": "C", "text": "Outside the circle (<em>di luar lingkaran</em>)", "isCorrect": true, "rationale": "The radius is $r = \\frac{8}{2} = 4$, so $r^2 = 16$. The squared distance from center $A(-3, 2)$ to $B(1, -2)$ is $AB^2 = (1 - (-3))^2 + (-2 - 2)^2 = 16 + 16 = 32 > 16$. Therefore, $B$ lies outside the circle." },
+              { "label": "D", "text": "At the center of the circle (<em>di pusat lingkaran</em>)", "isCorrect": false, "rationale": "Incorrect. The center is $A(-3, 2)$, whereas $B$ is at $(1, -2)$." }
+            ]
+          },
+          {
+            "id": 15,
+            "prompt": "The equation of the tangent line (<em>garis singgung</em>) to the circle $(x - 2)^2 + (y + 3)^2 = 25$ at the point $(5, 1)$ on the circle is ....",
+            "hint": "Use the tangent formula $(x_1 - h)(x - h) + (y_1 - k)(y - k) = r^2$ with $(h, k) = (2, -3)$ and $(x_1, y_1) = (5, 1)$.",
+            "options": [
+              { "label": "A", "text": "$3x + 4y - 19 = 0$", "isCorrect": true, "rationale": "Substituting $(x_1, y_1) = (5, 1)$ and $(h, k) = (2, -3)$ into $(x_1 - h)(x - h) + (y_1 - k)(y - k) = 25$ gives $(5 - 2)(x - 2) + (1 + 3)(y + 3) = 25 \\Rightarrow 3x - 6 + 4y + 12 = 25 \\Rightarrow 3x + 4y - 19 = 0$." },
+              { "label": "B", "text": "$3x + 4y + 19 = 0$", "isCorrect": false, "rationale": "Incorrect. Moving $25$ to the left-hand side gives $6 - 25 = -19$, not $+19$." },
+              { "label": "C", "text": "$4x - 3y - 17 = 0$", "isCorrect": false, "rationale": "Incorrect. That is the normal line (<em>garis normal</em>) perpendicular to the tangent at $(5, 1)$." },
+              { "label": "D", "text": "$3x - 4y - 11 = 0$", "isCorrect": false, "rationale": "Incorrect. Note that $y_1 - k = 1 - (-3) = +4$, not $-4$." }
+            ]
+          },
+          {
+            "id": 16,
+            "prompt": "The circle $x^2 + y^2 - 6x + 8y + p = 0$ is tangent to (<em>menyinggung</em>) the $x$-axis. The value of $p$ is ....",
+            "hint": "When a circle with center $(h, k)$ is tangent to the $x$-axis, its radius equals $|k|$.",
+            "options": [
+              { "label": "A", "text": "$9$", "isCorrect": true, "rationale": "The center is $(h, k) = (3, -4)$. Being tangent to the $x$-axis means $r = |k| = |-4| = 4$. Since $r^2 = h^2 + k^2 - p$, we have $16 = 9 + 16 - p \\Rightarrow p = 9$." },
+              { "label": "B", "text": "$16$", "isCorrect": false, "rationale": "Incorrect. $p = 16$ would make the circle tangent to the $y$-axis ($r = |h| = 3$)." },
+              { "label": "C", "text": "$25$", "isCorrect": false, "rationale": "Incorrect. $p = 25$ gives $r = 0$ (a point circle)." },
+              { "label": "D", "text": "$-9$", "isCorrect": false, "rationale": "Incorrect. Solving $16 = 25 - p$ yields $p = +9$, not $-9$." }
+            ]
+          },
+          {
+            "id": 17,
+            "prompt": "What is the length of the tangent segment (<em>panjang garis singgung</em>) drawn from the external point $P(7, 4)$ to the circle $x^2 + y^2 - 4x + 2y - 4 = 0$?",
+            "hint": "The squared length of the tangent segment from $(x_1, y_1)$ to $x^2 + y^2 + Ax + By + C = 0$ is $d^2 = x_1^2 + y_1^2 + Ax_1 + By_1 + C$.",
+            "options": [
+              { "label": "A", "text": "$6$", "isCorrect": false, "rationale": "Incorrect. $6$ would require $d^2 = 36$, whereas substituting $(7, 4)$ gives $41$." },
+              { "label": "B", "text": "$\\sqrt{41}$", "isCorrect": true, "rationale": "Substitute $(7, 4)$ into the left-hand side: $d^2 = 7^2 + 4^2 - 4(7) + 2(4) - 4 = 49 + 16 - 28 + 8 - 4 = 41$. Taking the square root gives $d = \\sqrt{41}$." },
+              { "label": "C", "text": "$7$", "isCorrect": false, "rationale": "Incorrect. Remember to subtract the constant term $-4$ at the end ($45 - 4 = 41$, not $49$)." },
+              { "label": "D", "text": "$41$", "isCorrect": false, "rationale": "Incorrect. $41$ is the square of the tangent length; take the square root to get $\\sqrt{41}$." }
+            ]
+          },
+          {
+            "id": 18,
+            "prompt": "A circle is centered at $(2, 5)$ and is tangent to (<em>menyinggung</em>) the line $3x - 4y + 4 = 0$. The equation of the circle is ....",
+            "hint": "Find the radius $r$ using the point-to-line distance from $(2, 5)$ to $3x - 4y + 4 = 0$.",
+            "options": [
+              { "label": "A", "text": "$(x - 2)^2 + (y - 5)^2 = 4$", "isCorrect": true, "rationale": "The radius is $r = \\frac{|3(2) - 4(5) + 4|}{\\sqrt{3^2 + (-4)^2}} = \\frac{|6 - 20 + 4|}{5} = \\frac{|-10|}{5} = 2$. Thus $r^2 = 4$, giving $(x - 2)^2 + (y - 5)^2 = 4$." },
+              { "label": "B", "text": "$(x - 2)^2 + (y - 5)^2 = 2$", "isCorrect": false, "rationale": "Incorrect. The radius is $r = 2$, so the right-hand side must be $r^2 = 4$." },
+              { "label": "C", "text": "$(x + 2)^2 + (y + 5)^2 = 4$", "isCorrect": false, "rationale": "Incorrect. For center $(2, 5)$, the equation uses $(x - 2)^2 + (y - 5)^2$." },
+              { "label": "D", "text": "$(x - 2)^2 + (y - 5)^2 = 16$", "isCorrect": false, "rationale": "Incorrect. $|6 - 20 + 4| = 10$, and $\\frac{10}{5} = 2$, not $4$." }
+            ]
+          },
+          {
+            "id": 19,
+            "prompt": "The shortest distance (<em>jarak terdekat</em>) from the point $P(8, 9)$ to the circle $(x - 2)^2 + (y - 1)^2 = 9$ is ....",
+            "hint": "Find the distance $d$ from $P(8, 9)$ to the center $(2, 1)$, then subtract the radius $r = 3$.",
+            "options": [
+              { "label": "A", "text": "$7$", "isCorrect": true, "rationale": "The circle has center $C(2, 1)$ and radius $r = 3$. The distance from $P(8, 9)$ to $C(2, 1)$ is $d = \\sqrt{(8 - 2)^2 + (9 - 1)^2} = \\sqrt{36 + 64} = 10$. Thus the shortest distance to the circle is $d - r = 10 - 3 = 7$." },
+              { "label": "B", "text": "$10$", "isCorrect": false, "rationale": "Incorrect. $10$ is the distance from $P$ to the center of the circle; subtract the radius $3$ to reach the circumference." },
+              { "label": "C", "text": "$13$", "isCorrect": false, "rationale": "Incorrect. $d + r = 10 + 3 = 13$ is the longest distance (<em>jarak terjauh</em>) from $P$ to the circle." },
+              { "label": "D", "text": "$1$", "isCorrect": false, "rationale": "Incorrect. The radius is $r = \\sqrt{9} = 3$, not $9$." }
+            ]
+          },
+          {
+            "id": 20,
+            "prompt": "The equation of the common chord (<em>tali busur sekutu</em>) of the two intersecting circles $x^2 + y^2 - 4x - 6y - 3 = 0$ and $x^2 + y^2 - 8x - 2y + 5 = 0$ is ....",
+            "hint": "Subtract the second circle equation from the first ($L_1 - L_2 = 0$) to eliminate $x^2$ and $y^2$.",
+            "options": [
+              { "label": "A", "text": "$x - y - 2 = 0$", "isCorrect": true, "rationale": "Subtracting $L_2$ from $L_1$: $(-4x - (-8x)) + (-6y - (-2y)) + (-3 - 5) = 0 \\Rightarrow 4x - 4y - 8 = 0$. Dividing by $4$ gives $x - y - 2 = 0$." },
+              { "label": "B", "text": "$x + y - 2 = 0$", "isCorrect": false, "rationale": "Incorrect. $-6y - (-2y) = -4y$, which becomes $-y$ when divided by $4$." },
+              { "label": "C", "text": "$x - y + 2 = 0$", "isCorrect": false, "rationale": "Incorrect. $-3 - 5 = -8$, which becomes $-2$ when divided by $4$." },
+              { "label": "D", "text": "$3x + 2y - 2 = 0$", "isCorrect": false, "rationale": "Incorrect. Subtract $L_2$ from $L_1$ rather than adding them." }
+            ]
+          }
+        ]
+      },
+      "parabola": {
+        "id": "parabola",
+        "name": "Parabola (Parabola)",
+        "shortName": "Parabola",
+        "indonesianName": "Parabola",
+        "description": "Vertex, focus, directrix, axis of symmetry, tangent lines",
+        "formulaTag": "(y - k)^2 = 4p(x - h)",
+        "questions": [
+          {
+            "id": 1,
+            "prompt": "The coordinates of the focus (<em>titik fokus</em>) of the parabola $y^2 - 4y - 8x - 36 = 0$ are ....",
+            "hint": "Complete the square in $y$ to rewrite in the form $(y - k)^2 = 4p(x - h)$, then use focus $F(h + p, k)$.",
+            "options": [
+              { "label": "A", "text": "$(3, 2)$", "isCorrect": false, "rationale": "Incorrect. Notice $4p = 8 \\Rightarrow p = 2$, and $h = -5$, so $h + p = -5 + 2 = -3$, not $+3$." },
+              { "label": "B", "text": "$(2, -3)$", "isCorrect": false, "rationale": "Incorrect. The $x$ and $y$ coordinates of the focus $(-3, 2)$ were swapped." },
+              { "label": "C", "text": "$(-2, 3)$", "isCorrect": false, "rationale": "Incorrect. Completing the square gives $(y - 2)^2 = 8(x + 5)$, so $k = 2$, not $3$." },
+              { "label": "D", "text": "$(-3, 2)$", "isCorrect": true, "rationale": "Rewrite as $y^2 - 4y + 4 = 8x + 36 + 4 \\Rightarrow (y - 2)^2 = 8(x + 5)$. Here $(h, k) = (-5, 2)$ and $4p = 8 \\Rightarrow p = 2$. Thus the focus is $F(h + p, k) = (-5 + 2, 2) = (-3, 2)$." }
+            ]
+          },
+          {
+            "id": 2,
+            "prompt": "A parabola has its vertex (<em>titik puncak</em>) at $P(-3, -2)$ and its focus (<em>titik fokus</em>) at $F(-3, 1)$. The equation of the parabola is ....",
+            "hint": "Since $P$ and $F$ share $x = -3$, the parabola opens vertically: $(x - h)^2 = 4p(y - k)$ with $p = y_F - y_P$.",
+            "options": [
+              { "label": "A", "text": "$x^2 + 6x + 12y - 15 = 0$", "isCorrect": false, "rationale": "Incorrect. Since $p = 1 - (-2) = +3 > 0$, the right-hand side is $+12(y + 2)$, giving $-12y$ when moved to the left." },
+              { "label": "B", "text": "$x^2 + 6x - 12y + 15 = 0$", "isCorrect": false, "rationale": "Incorrect. $9 - 24 = -15$, not $+15$." },
+              { "label": "C", "text": "$x^2 + 6x - 12y - 15 = 0$", "isCorrect": true, "rationale": "Vertex $(h, k) = (-3, -2)$ and $p = 1 - (-2) = 3$. Substituting into $(x - h)^2 = 4p(y - k)$ gives $(x + 3)^2 = 12(y + 2) \\Rightarrow x^2 + 6x + 9 = 12y + 24 \\Rightarrow x^2 + 6x - 12y - 15 = 0$." },
+              { "label": "D", "text": "$y^2 + 6y - 12x - 15 = 0$", "isCorrect": false, "rationale": "Incorrect. The axis of symmetry is vertical ($x = -3$), so $x$ is squared, not $y$." }
+            ]
+          },
+          {
+            "id": 3,
+            "prompt": "The equation of the tangent line (<em>garis singgung</em>) to the parabola $y^2 = 12x$ that is parallel (<em>sejajar</em>) to the line $2x - y + 5 = 0$ is ....",
+            "hint": "The slope is $m = 2$, and for $y^2 = 4px$ we have $4p = 12 \\Rightarrow p = 3$. Use $y = mx + \\frac{p}{m}$.",
+            "options": [
+              { "label": "A", "text": "$4x + 2y + 3 = 0$", "isCorrect": false, "rationale": "Incorrect. This line has slope $-2$, whereas a line parallel to $2x - y + 5 = 0$ must have slope $+2$." },
+              { "label": "B", "text": "$4x - 2y + 3 = 0$", "isCorrect": true, "rationale": "From $y^2 = 12x$, $p = 3$. A parallel line has slope $m = 2$. Using $y = mx + \\frac{p}{m}$ gives $y = 2x + \\frac{3}{2}$. Multiplying by $2$ yields $2y = 4x + 3 \\Rightarrow 4x - 2y + 3 = 0$." },
+              { "label": "C", "text": "$2x - y + 3 = 0$", "isCorrect": false, "rationale": "Incorrect. You forgot to divide $p = 3$ by the slope $m = 2$." },
+              { "label": "D", "text": "$2x - 4y + 3 = 0$", "isCorrect": false, "rationale": "Incorrect. This line has slope $\\frac{1}{2}$ instead of $2$." }
+            ]
+          },
+          {
+            "id": 4,
+            "prompt": "Given the parabola $x^2 - 8x + 4y + 24 = 0$. The coordinates of its vertex (<em>titik puncak</em>) and focus (<em>titik fokus</em>) are ....",
+            "hint": "Rewrite as $(x - 4)^2 = -4(y + 2)$, so $(h, k) = (4, -2)$ and $4p = -4 \\Rightarrow p = -1$.",
+            "options": [
+              { "label": "A", "text": "Vertex $(4, -2)$ and focus $(4, -3)$", "isCorrect": true, "rationale": "Completing the square: $(x - 4)^2 = -4y - 24 + 16 = -4(y + 2)$. Thus vertex $(h, k) = (4, -2)$ and $4p = -4 \\Rightarrow p = -1$. The focus is $(h, k + p) = (4, -2 - 1) = (4, -3)$." },
+              { "label": "B", "text": "Vertex $(4, -2)$ and focus $(4, -1)$", "isCorrect": false, "rationale": "Incorrect. Since $4p = -4$, $p = -1$ (opens downward), so the focus is at $y = -2 - 1 = -3$." },
+              { "label": "C", "text": "Vertex $(-4, 2)$ and focus $(-4, 1)$", "isCorrect": false, "rationale": "Incorrect. The signs of the vertex coordinates $(4, -2)$ were reversed." },
+              { "label": "D", "text": "Vertex $(4, 2)$ and focus $(4, 1)$", "isCorrect": false, "rationale": "Incorrect. $-4y - 8 = -4(y + 2)$, so $k = -2$, not $+2$." }
+            ]
+          },
+          {
+            "id": 5,
+            "prompt": "What is the equation of the directrix (<em>persamaan direktriks</em>) of the parabola $x^2 - 8x + 4y + 24 = 0$?",
+            "hint": "From $(x - 4)^2 = -4(y + 2)$, we have $k = -2$ and $p = -1$. The directrix of a vertical parabola is $y = k - p$.",
+            "options": [
+              { "label": "A", "text": "$y = -1$", "isCorrect": true, "rationale": "With vertex $(4, -2)$ and $p = -1$, the directrix is $y = k - p = -2 - (-1) = -1$." },
+              { "label": "B", "text": "$y = -3$", "isCorrect": false, "rationale": "Incorrect. $y = -3$ passes through the focus $(4, -3)$; the directrix lies on the opposite side of the vertex at $y = -1$." },
+              { "label": "C", "text": "$x = 4$", "isCorrect": false, "rationale": "Incorrect. $x = 4$ is the axis of symmetry (<em>sumbu simetri</em>), not the directrix." },
+              { "label": "D", "text": "$y = 1$", "isCorrect": false, "rationale": "Incorrect. $k - p = -2 - (-1) = -1$, not $+1$." }
+            ]
+          },
+          {
+            "id": 6,
+            "prompt": "A parabola has its vertex (<em>titik puncak</em>) at $(0, 0)$ and its directrix (<em>direktriks</em>) is the line $x = 4$. What is the equation of the parabola?",
+            "hint": "Since the directrix is $x = 4$ and vertex is $(0, 0)$, the parabola opens left with $p = -4$.",
+            "options": [
+              { "label": "A", "text": "$y^2 = -16x$", "isCorrect": true, "rationale": "For a horizontal parabola centered at $(0, 0)$, the directrix is $x = -p = 4 \\Rightarrow p = -4$. Thus $y^2 = 4px = 4(-4)x = -16x$." },
+              { "label": "B", "text": "$y^2 = 16x$", "isCorrect": false, "rationale": "Incorrect. $y^2 = 16x$ has directrix $x = -4$, whereas here the directrix is $x = +4$." },
+              { "label": "C", "text": "$x^2 = -16y$", "isCorrect": false, "rationale": "Incorrect. A vertical directrix $x = 4$ corresponds to a horizontal parabola ($y^2 = 4px$)." },
+              { "label": "D", "text": "$y^2 = -4x$", "isCorrect": false, "rationale": "Incorrect. Remember the coefficient is $4p = 4(-4) = -16$, not $p = -4$." }
+            ]
+          },
+          {
+            "id": 7,
+            "prompt": "The equation of the tangent line (<em>garis singgung</em>) to the parabola $y^2 = 8x$ at the point $(2, -4)$ on the parabola is ....",
+            "hint": "Use the splitting rule (<em>bagi adil</em>) for $y^2 = 8x$ at $(x_1, y_1) = (2, -4)$: $y_1 y = 4(x + x_1)$.",
+            "options": [
+              { "label": "A", "text": "$x + y + 2 = 0$", "isCorrect": true, "rationale": "Applying the splitting rule at $(2, -4)$: $(-4)y = 4(x + 2) \\Rightarrow -4y = 4x + 8$. Dividing by $4$ gives $-y = x + 2 \\Rightarrow x + y + 2 = 0$." },
+              { "label": "B", "text": "$x - y - 6 = 0$", "isCorrect": false, "rationale": "Incorrect. Since $y_1 = -4$, the left-hand side is $-4y$, not $+4y$." },
+              { "label": "C", "text": "$x + y - 2 = 0$", "isCorrect": false, "rationale": "Incorrect. $4(x + 2) = 4x + 8$, which gives $+2$ after dividing by $4$." },
+              { "label": "D", "text": "$2x + y = 0$", "isCorrect": false, "rationale": "Incorrect. Do not forget to split $8x$ into $4(x + x_1) = 4(x + 2)$." }
+            ]
+          },
+          {
+            "id": 8,
+            "prompt": "What is the length of the latus rectum (<em>panjang latus rectum</em>) of the parabola $x^2 - 6x - 16y + 41 = 0$?",
+            "hint": "Rewrite in the form $(x - h)^2 = 4p(y - k)$. The length of the latus rectum is $|4p|$.",
+            "options": [
+              { "label": "A", "text": "$16$", "isCorrect": true, "rationale": "Completing the square: $(x - 3)^2 = 16y - 41 + 9 = 16(y - 2)$. Here $4p = 16$, so the length of the latus rectum is $|4p| = 16$." },
+              { "label": "B", "text": "$4$", "isCorrect": false, "rationale": "Incorrect. $4$ is the focal distance $p$; the latus rectum length is $4p = 16$." },
+              { "label": "C", "text": "$8$", "isCorrect": false, "rationale": "Incorrect. $8$ is half the latus rectum (semi-latus rectum $2p$)." },
+              { "label": "D", "text": "$32$", "isCorrect": false, "rationale": "Incorrect. The coefficient of $y$ is $16$, which already equals $4p$." }
+            ]
+          },
+          {
+            "id": 9,
+            "prompt": "The equation of the tangent line (<em>garis singgung</em>) to the parabola $(y - 1)^2 = 8(x + 2)$ that is perpendicular (<em>tegak lurus</em>) to the line $x + 2y - 7 = 0$ is ....",
+            "hint": "The slope of $x + 2y - 7 = 0$ is $-\\frac{1}{2}$, so the perpendicular slope is $m = 2$. Use $y - k = m(x - h) + \\frac{p}{m}$.",
+            "options": [
+              { "label": "A", "text": "$y = 2x + 6$", "isCorrect": true, "rationale": "Here $(h, k) = (-2, 1)$, $4p = 8 \\Rightarrow p = 2$, and $m = 2$. Using $y - 1 = 2(x + 2) + \\frac{2}{2} = 2x + 4 + 1 = 2x + 5 \\Rightarrow y = 2x + 6$." },
+              { "label": "B", "text": "$y = 2x + 5$", "isCorrect": false, "rationale": "Incorrect. Remember to add $k = 1$ when moving $-1$ from $y - 1$ to the right-hand side." },
+              { "label": "C", "text": "$y = 2x + 4$", "isCorrect": false, "rationale": "Incorrect. You omitted the $\\frac{p}{m} = \\frac{2}{2} = 1$ term." },
+              { "label": "D", "text": "$y = -\\frac{1}{2}x - 4$", "isCorrect": false, "rationale": "Incorrect. That line is parallel rather than perpendicular to $x + 2y - 7 = 0$." }
+            ]
+          },
+          {
+            "id": 10,
+            "prompt": "A parabola opens upward, has its vertex (<em>titik puncak</em>) at $(2, -1)$, and passes through the point $(6, 3)$. What is the equation of the parabola?",
+            "hint": "Substitute $(h, k) = (2, -1)$ and $(x, y) = (6, 3)$ into $(x - h)^2 = 4p(y - k)$ to solve for $4p$.",
+            "options": [
+              { "label": "A", "text": "$(x - 2)^2 = 4(y + 1)$", "isCorrect": true, "rationale": "Substituting $(6, 3)$ into $(x - 2)^2 = 4p(y + 1)$ gives $(6 - 2)^2 = 4p(3 + 1) \\Rightarrow 16 = 16p \\Rightarrow 4p = 4$. Thus $(x - 2)^2 = 4(y + 1)$." },
+              { "label": "B", "text": "$(x - 2)^2 = 16(y + 1)$", "isCorrect": false, "rationale": "Incorrect. $16 = 4p(4) \\Rightarrow 4p = 4$, not $16$." },
+              { "label": "C", "text": "$(y + 1)^2 = 4(x - 2)$", "isCorrect": false, "rationale": "Incorrect. Since the parabola opens upward, $(x - h)^2$ is on the left-hand side." },
+              { "label": "D", "text": "$(x + 2)^2 = 4(y - 1)$", "isCorrect": false, "rationale": "Incorrect. For vertex $(2, -1)$, use $(x - 2)^2$ and $(y + 1)$." }
+            ]
+          },
+          {
+            "id": 11,
+            "prompt": "Find the equation of the parabola whose focus (<em>titik fokus</em>) is $(5, 2)$ and whose directrix (<em>direktriks</em>) is the line $x = -1$.",
+            "hint": "The vertex lies halfway between the focus $(5, 2)$ and the directrix $x = -1$.",
+            "options": [
+              { "label": "A", "text": "$(y - 2)^2 = 12(x - 2)$", "isCorrect": true, "rationale": "The vertex is at $h = \\frac{5 + (-1)}{2} = 2$ and $k = 2$, so $(h, k) = (2, 2)$. The focal distance is $p = 5 - 2 = 3$, giving $4p = 12$. Hence $(y - 2)^2 = 12(x - 2)$." },
+              { "label": "B", "text": "$(y - 2)^2 = 6(x - 2)$", "isCorrect": false, "rationale": "Incorrect. $6$ is the distance from focus to directrix ($2p$); the coefficient is $4p = 12$." },
+              { "label": "C", "text": "$(y - 2)^2 = 12(x - 5)$", "isCorrect": false, "rationale": "Incorrect. $(5, 2)$ is the focus, whereas the vertex is at $(2, 2)$." },
+              { "label": "D", "text": "$(x - 2)^2 = 12(y - 2)$", "isCorrect": false, "rationale": "Incorrect. A vertical directrix $x = -1$ means the parabola opens horizontally." }
+            ]
+          },
+          {
+            "id": 12,
+            "prompt": "What is the equation of the axis of symmetry (<em>sumbu simetri</em>) of the parabola $2y^2 + 12y - 5x + 23 = 0$?",
+            "hint": "Group the $y$-terms and complete the square: $2(y^2 + 6y) = 5x - 23$. The axis of symmetry is $y = k$.",
+            "options": [
+              { "label": "A", "text": "$y = -3$", "isCorrect": true, "rationale": "Factoring out $2$: $2(y^2 + 6y + 9) = 5x - 23 + 18 \\Rightarrow 2(y + 3)^2 = 5(x - 1)$. The vertex is $(1, -3)$, so the horizontal axis of symmetry is $y = -3$." },
+              { "label": "B", "text": "$y = 3$", "isCorrect": false, "rationale": "Incorrect. $(y + 3)^2 = 0$ gives $y = -3$, not $+3$." },
+              { "label": "C", "text": "$x = 1$", "isCorrect": false, "rationale": "Incorrect. Since $y$ is squared, the axis of symmetry is a horizontal line $y = k$, not $x = 1$." },
+              { "label": "D", "text": "$y = -6$", "isCorrect": false, "rationale": "Incorrect. Divide $12y$ by $2$ before halving to complete the square." }
+            ]
+          },
+          {
+            "id": 13,
+            "prompt": "For what value of $k$ is the line $y = x + k$ tangent to (<em>menyinggung</em>) the parabola $x^2 = 8y$?",
+            "hint": "Substitute $y = x + k$ into $x^2 = 8y$ to get $x^2 - 8x - 8k = 0$, and set the discriminant $D = b^2 - 4ac = 0$.",
+            "options": [
+              { "label": "A", "text": "$k = -2$", "isCorrect": true, "rationale": "Substituting $y = x + k$ gives $x^2 = 8(x + k) \\Rightarrow x^2 - 8x - 8k = 0$. For tangency, $D = (-8)^2 - 4(1)(-8k) = 0 \\Rightarrow 64 + 32k = 0 \\Rightarrow k = -2$." },
+              { "label": "B", "text": "$k = 2$", "isCorrect": false, "rationale": "Incorrect. $64 + 32k = 0$ solves to $k = -2$, not $+2$." },
+              { "label": "C", "text": "$k = -4$", "isCorrect": false, "rationale": "Incorrect. Check $4(1)(-8k) = -32k$, so $64 = -32k \\Rightarrow k = -2$." },
+              { "label": "D", "text": "$k = 8$", "isCorrect": false, "rationale": "Incorrect. $D = 0$ gives $k = -2$." }
+            ]
+          },
+          {
+            "id": 14,
+            "prompt": "The equation of the tangent line (<em>garis singgung</em>) to the parabola $(x - 1)^2 = 12(y + 2)$ at the point $(7, 1)$ on the parabola is ....",
+            "hint": "Use the splitting rule at $(x_1, y_1) = (7, 1)$: $(x_1 - 1)(x - 1) = 6(y + y_1 + 4)$.",
+            "options": [
+              { "label": "A", "text": "$x - y - 6 = 0$", "isCorrect": true, "rationale": "Splitting at $(7, 1)$: $(7 - 1)(x - 1) = 6((y + 2) + (1 + 2)) \\Rightarrow 6(x - 1) = 6(y + 5) \\Rightarrow x - 1 = y + 5 \\Rightarrow x - y - 6 = 0$." },
+              { "label": "B", "text": "$x + y - 8 = 0$", "isCorrect": false, "rationale": "Incorrect. The slope of the tangent at $(7, 1)$ is $+1$, not $-1$." },
+              { "label": "C", "text": "$x - y - 4 = 0$", "isCorrect": false, "rationale": "Incorrect. Notice $y + 2 + 1 + 2 = y + 5$, so $x - 1 = y + 5 \\Rightarrow x - y - 6 = 0$." },
+              { "label": "D", "text": "$6x - y - 41 = 0$", "isCorrect": false, "rationale": "Incorrect. Remember to divide $12$ by $2$ when splitting $12(y + 2)$ into $6(y + y_1 + 4)$." }
+            ]
+          },
+          {
+            "id": 15,
+            "prompt": "The coordinates of the focus (<em>titik fokus</em>) of the parabola $x^2 = -20y$ are ....",
+            "hint": "Compare $x^2 = -20y$ with $x^2 = 4py$ to find $p$, then use focus $F(0, p)$.",
+            "options": [
+              { "label": "A", "text": "$(0, -5)$", "isCorrect": true, "rationale": "From $4p = -20$, we get $p = -5$. Since $x^2 = 4py$ opens downward from $(0, 0)$, the focus is at $(0, p) = (0, -5)$." },
+              { "label": "B", "text": "$(-5, 0)$", "isCorrect": false, "rationale": "Incorrect. $(-5, 0)$ would be the focus of $y^2 = -20x$." },
+              { "label": "C", "text": "$(0, 5)$", "isCorrect": false, "rationale": "Incorrect. $(0, 5)$ lies on the directrix $y = 5$; the focus is at $(0, -5)$." },
+              { "label": "D", "text": "$(0, -20)$", "isCorrect": false, "rationale": "Incorrect. Divide $-20$ by $4$ to obtain $p = -5$." }
+            ]
+          },
+          {
+            "id": 16,
+            "prompt": "A parabolic satellite dish is $8\\text{ m}$ wide across its opening and $2\\text{ m}$ deep at its vertex. How far from the vertex should the receiver (<em>titik fokus</em>) be placed?",
+            "hint": "Place the vertex at $(0, 0)$ opening upward ($x^2 = 4py$) so the rim passes through $(4, 2)$.",
+            "options": [
+              { "label": "A", "text": "$2\\text{ m}$", "isCorrect": true, "rationale": "With vertex at $(0, 0)$, half the width is $x = 4\\text{ m}$ at depth $y = 2\\text{ m}$. Substituting into $x^2 = 4py$ gives $4^2 = 4p(2) \\Rightarrow 16 = 8p \\Rightarrow p = 2\\text{ m}$." },
+              { "label": "B", "text": "$8\\text{ m}$", "isCorrect": false, "rationale": "Incorrect. $8\\text{ m}$ is $4p$, whereas the focal distance is $p = 2\\text{ m}$." },
+              { "label": "C", "text": "$4\\text{ m}$", "isCorrect": false, "rationale": "Incorrect. Using full width $x = 8$ instead of half-width $x = 4$ gives $p = 8$." },
+              { "label": "D", "text": "$1\\text{ m}$", "isCorrect": false, "rationale": "Incorrect. $16 = 8p$ gives $p = 2\\text{ m}$, not $1\\text{ m}$." }
+            ]
+          },
+          {
+            "id": 17,
+            "prompt": "Find the equation of the tangent line (<em>garis singgung</em>) to the parabola $y^2 = 16x$ with gradient (<em>gradien</em>) $m = 4$.",
+            "hint": "Use $y = mx + \\frac{p}{m}$ where $4p = 16 \\Rightarrow p = 4$ and $m = 4$.",
+            "options": [
+              { "label": "A", "text": "$y = 4x + 1$", "isCorrect": true, "rationale": "Here $4p = 16 \\Rightarrow p = 4$ and $m = 4$. Substituting into $y = mx + \\frac{p}{m}$ gives $y = 4x + \\frac{4}{4} = 4x + 1$." },
+              { "label": "B", "text": "$y = 4x + 4$", "isCorrect": false, "rationale": "Incorrect. Remember to divide $p = 4$ by $m = 4$ to get $\\frac{4}{4} = 1$." },
+              { "label": "C", "text": "$y = 4x - 1$", "isCorrect": false, "rationale": "Incorrect. Since $p > 0$ and $m > 0$, $\\frac{p}{m} = +1$." },
+              { "label": "D", "text": "$y = 4x + 16$", "isCorrect": false, "rationale": "Incorrect. $16$ is $4p$, not $\\frac{p}{m}$." }
+            ]
+          },
+          {
+            "id": 18,
+            "prompt": "Given the parabola $y^2 + 6y - 12x + 33 = 0$. What is the equation of its directrix (<em>direktriks</em>)?",
+            "hint": "Complete the square in $y$ to get $(y + 3)^2 = 12(x - 2)$, then use $x = h - p$.",
+            "options": [
+              { "label": "A", "text": "$x = -1$", "isCorrect": true, "rationale": "Completing the square: $(y + 3)^2 = 12x - 33 + 9 = 12(x - 2)$. Here $(h, k) = (2, -3)$ and $4p = 12 \\Rightarrow p = 3$. Thus the directrix is $x = h - p = 2 - 3 = -1$." },
+              { "label": "B", "text": "$x = 5$", "isCorrect": false, "rationale": "Incorrect. $x = h + p = 2 + 3 = 5$ passes through the focus $(5, -3)$." },
+              { "label": "C", "text": "$x = 1$", "isCorrect": false, "rationale": "Incorrect. $2 - 3 = -1$, not $+1$." },
+              { "label": "D", "text": "$y = -6$", "isCorrect": false, "rationale": "Incorrect. Because $y$ is squared, the directrix is a vertical line $x = h - p$." }
+            ]
+          },
+          {
+            "id": 19,
+            "prompt": "The intersection points (<em>titik potong</em>) between the parabola $y = x^2 - 4x + 3$ and the line $y = x - 1$ are ....",
+            "hint": "Set $x^2 - 4x + 3 = x - 1$ and solve the resulting quadratic equation.",
+            "options": [
+              { "label": "A", "text": "$(1, 0)$ and $(4, 3)$", "isCorrect": true, "rationale": "Setting $x^2 - 4x + 3 = x - 1 \\Rightarrow x^2 - 5x + 4 = 0 \\Rightarrow (x - 1)(x - 4) = 0$. For $x = 1$, $y = 0$; for $x = 4$, $y = 3$." },
+              { "label": "B", "text": "$(-1, -2)$ and $(-4, -5)$", "isCorrect": false, "rationale": "Incorrect. Factoring $x^2 - 5x + 4 = 0$ gives $x = 1$ and $x = 4$, not $-1$ and $-4$." },
+              { "label": "C", "text": "$(1, 0)$ and $(3, 2)$", "isCorrect": false, "rationale": "Incorrect. At $x = 3$, $y_{parabola} = 0$ while $y_{line} = 2$." },
+              { "label": "D", "text": "$(2, 1)$ and $(4, 3)$", "isCorrect": false, "rationale": "Incorrect. At $x = 2$, $y_{parabola} = -1 \\neq 1$." }
+            ]
+          },
+          {
+            "id": 20,
+            "prompt": "Two tangent lines are drawn from the external point $P(-2, 1)$ to the parabola $y^2 = 8x$. What is the equation of the chord of contact (<em>tali busur singgung / garis kutub</em>)?",
+            "hint": "Apply the polar line formula $y_1 y = 2p(x + x_1)$ with $4p = 8 \\Rightarrow 2p = 4$ and $(x_1, y_1) = (-2, 1)$.",
+            "options": [
+              { "label": "A", "text": "$4x - y - 8 = 0$", "isCorrect": true, "rationale": "Using the polar equation $y_1 y = 4(x + x_1)$ at $(-2, 1)$ gives $1 \\cdot y = 4(x - 2) \\Rightarrow y = 4x - 8 \\Rightarrow 4x - y - 8 = 0$." },
+              { "label": "B", "text": "$4x - y + 8 = 0$", "isCorrect": false, "rationale": "Incorrect. $4(x - 2) = 4x - 8$, so moving $y$ gives $4x - y - 8 = 0$." },
+              { "label": "C", "text": "$8x - y - 16 = 0$", "isCorrect": false, "rationale": "Incorrect. Split $8x$ into $4(x + x_1)$, not $8(x + x_1)$." },
+              { "label": "D", "text": "$x - 4y + 6 = 0$", "isCorrect": false, "rationale": "Incorrect. Check the substitution of $x_1 = -2$ and $y_1 = 1$." }
+            ]
+          }
+        ]
+      },
+      "ellipse": {
+        "id": "ellipse",
+        "name": "Ellipse (Elips)",
+        "shortName": "Ellipse",
+        "indonesianName": "Elips",
+        "description": "Center, foci, major/minor axes, vertices, tangent lines",
+        "formulaTag": "\\frac{(x - h)^2}{a^2} + \\frac{(y - k)^2}{b^2} = 1",
+        "questions": [
+          {
+            "id": 1,
+            "prompt": "The coordinates of the foci (<em>titik fokus</em>) of the ellipse $9x^2 + 25y^2 - 18x + 100y - 116 = 0$ are ....",
+            "hint": "Complete the square to get $\\frac{(x - 1)^2}{25} + \\frac{(y + 2)^2}{9} = 1$, then find $c = \\sqrt{a^2 - b^2}$.",
+            "options": [
+              { "label": "A", "text": "$(5, -2)$ and $(-3, -2)$", "isCorrect": true, "rationale": "Grouping terms: $9(x^2 - 2x + 1) + 25(y^2 + 4y + 4) = 116 + 9 + 100 = 225$. Dividing by $225$ yields $\\frac{(x - 1)^2}{25} + \\frac{(y + 2)^2}{9} = 1$. Thus $(h, k) = (1, -2)$, $a^2 = 25$, $b^2 = 9$, and $c = \\sqrt{25 - 9} = 4$. The foci are $(1 \\pm 4, -2)$, i.e., $(5, -2)$ and $(-3, -2)$." },
+              { "label": "B", "text": "$(5, -3)$ and $(-3, -3)$", "isCorrect": false, "rationale": "Incorrect. The center's $y$-coordinate is $k = -2$, not $-3$." },
+              { "label": "C", "text": "$(5, 2)$ and $(-3, 2)$", "isCorrect": false, "rationale": "Incorrect. $(y + 2)^2$ gives $k = -2$, not $+2$." },
+              { "label": "D", "text": "$(1, 2)$ and $(1, -6)$", "isCorrect": false, "rationale": "Incorrect. Since $a^2 = 25$ is under $(x - 1)^2$, the major axis is horizontal, so add/subtract $c = 4$ to the $x$-coordinate." }
+            ]
+          },
+          {
+            "id": 2,
+            "prompt": "Given that an ellipse has the endpoints of its major axis (<em>ujung-ujung sumbu mayor</em>) at $(3, 5)$ and $(3, -1)$. If the length of its minor axis (<em>sumbu minor</em>) is $4$, the equation of the ellipse is ....",
+            "hint": "The major axis is vertical between $(3, 5)$ and $(3, -1)$, so $2a = 6 \\Rightarrow a = 3$, and $2b = 4 \\Rightarrow b = 2$.",
+            "options": [
+              { "label": "A", "text": "$\\frac{(x - 3)^2}{4} + \\frac{(y - 2)^2}{9} = 1$", "isCorrect": true, "rationale": "The center is the midpoint of $(3, 5)$ and $(3, -1)$, which is $(3, 2)$. The major axis length is $2a = 5 - (-1) = 6 \\Rightarrow a = 3$ ($a^2 = 9$, vertical), and the minor axis length is $2b = 4 \\Rightarrow b = 2$ ($b^2 = 4$, horizontal). Thus $\\frac{(x - 3)^2}{4} + \\frac{(y - 2)^2}{9} = 1$." },
+              { "label": "B", "text": "$\\frac{(x - 3)^2}{9} + \\frac{(y - 2)^2}{4} = 1$", "isCorrect": false, "rationale": "Incorrect. Because the major axis endpoints share $x = 3$, the major axis is vertical, so $a^2 = 9$ belongs under $(y - 2)^2$." },
+              { "label": "C", "text": "$\\frac{(x - 3)^2}{16} + \\frac{(y - 2)^2}{36} = 1$", "isCorrect": false, "rationale": "Incorrect. $36$ and $16$ are $(2a)^2$ and $(2b)^2$; divide $2a$ and $2b$ by $2$ first." },
+              { "label": "D", "text": "$\\frac{(x - 2)^2}{4} + \\frac{(y - 3)^2}{9} = 1$", "isCorrect": false, "rationale": "Incorrect. The center is $(3, 2)$, not $(2, 3)$." }
+            ]
+          },
+          {
+            "id": 3,
+            "prompt": "The equation of the tangent line (<em>garis singgung</em>) to the ellipse $(x + 4)^2 + 5(y - 2)^2 = 225$ at the point $(6, 7)$ on the ellipse is ....",
+            "hint": "Use the splitting rule at $(x_1, y_1) = (6, 7)$: $(x_1 + 4)(x + 4) + 5(y_1 - 2)(y - 2) = 225$.",
+            "options": [
+              { "label": "A", "text": "$2x + 5y - 23 = 0$", "isCorrect": false, "rationale": "Incorrect. Check the constant term: $40 - 50 - 225 = -235$, divided by $5$ is $-47$." },
+              { "label": "B", "text": "$2x + 5y - 47 = 0$", "isCorrect": true, "rationale": "Applying the splitting rule at $(6, 7)$: $(6 + 4)(x + 4) + 5(7 - 2)(y - 2) = 225 \\Rightarrow 10(x + 4) + 25(y - 2) = 225$. Dividing by $5$ gives $2(x + 4) + 5(y - 2) = 45 \\Rightarrow 2x + 8 + 5y - 10 - 45 = 0 \\Rightarrow 2x + 5y - 47 = 0$." },
+              { "label": "C", "text": "$2x - 5y + 23 = 0$", "isCorrect": false, "rationale": "Incorrect. Since $7 - 2 = +5 > 0$, the $y$-term has a positive coefficient." },
+              { "label": "D", "text": "$5x + 2y - 44 = 0$", "isCorrect": false, "rationale": "Incorrect. $6 + 4 = 10$ multiplies $(x + 4)$ and $5(7 - 2) = 25$ multiplies $(y - 2)$, giving ratio $2 : 5$, not $5 : 2$." }
+            ]
+          },
+          {
+            "id": 4,
+            "prompt": "Given the ellipse $9x^2 + 16y^2 - 18x - 96y + 9 = 0$. What are the coordinates of its center (<em>titik pusat</em>) and the lengths of its major and minor axes?",
+            "hint": "Complete the square to get $\\frac{(x - 1)^2}{16} + \\frac{(y - 3)^2}{9} = 1$.",
+            "options": [
+              { "label": "A", "text": "Center $(1, 3)$, major axis $8$, minor axis $6$", "isCorrect": true, "rationale": "Completing the square: $9(x - 1)^2 + 16(y - 3)^2 = -9 + 9 + 144 = 144 \\Rightarrow \\frac{(x - 1)^2}{16} + \\frac{(y - 3)^2}{9} = 1$. Center is $(1, 3)$, $a = 4 \\Rightarrow 2a = 8$, and $b = 3 \\Rightarrow 2b = 6$." },
+              { "label": "B", "text": "Center $(1, 3)$, major axis $4$, minor axis $3$", "isCorrect": false, "rationale": "Incorrect. $4$ and $3$ are the semi-axes $a$ and $b$; full axis lengths are $2a = 8$ and $2b = 6$." },
+              { "label": "C", "text": "Center $(-1, -3)$, major axis $8$, minor axis $6$", "isCorrect": false, "rationale": "Incorrect. The center is $(1, 3)$, not $(-1, -3)$." },
+              { "label": "D", "text": "Center $(1, 3)$, major axis $16$, minor axis $9$", "isCorrect": false, "rationale": "Incorrect. $16$ and $9$ are $a^2$ and $b^2$, not the axis lengths." }
+            ]
+          },
+          {
+            "id": 5,
+            "prompt": "One of the equations of the tangent line (<em>garis singgung</em>) to the ellipse $\\frac{(x - 3)^2}{9} + \\frac{(y + 1)^2}{3} = 1$ that is perpendicular (<em>tegak lurus</em>) to the line $3x + y + 8 = 0$ is ....",
+            "hint": "The perpendicular slope is $m = \\frac{1}{3}$. Use $y - k = m(x - h) \\pm \\sqrt{a^2 m^2 + b^2}$ with $a^2 = 9$ and $b^2 = 3$.",
+            "options": [
+              { "label": "A", "text": "$x - 3y - 12 = 0$", "isCorrect": true, "rationale": "Slope of $3x + y + 8 = 0$ is $-3$, so perpendicular slope is $m = \\frac{1}{3}$. Using $y + 1 = \\frac{1}{3}(x - 3) \\pm \\sqrt{9(\\frac{1}{9}) + 3} = \\frac{1}{3}(x - 3) \\pm 2$. Multiplying by $3$ gives $3y + 3 = x - 3 \\pm 6$, yielding $x - 3y = 0$ or $x - 3y - 12 = 0$." },
+              { "label": "B", "text": "$x - 3y - 6 = 0$", "isCorrect": false, "rationale": "Incorrect. Remember $\\pm 2$ becomes $\\pm 6$ when multiplied by $3$, giving $-6 + 6 = 0$ or $-6 - 6 = -12$." },
+              { "label": "C", "text": "$3x + y - 14 = 0$", "isCorrect": false, "rationale": "Incorrect. That line is parallel rather than perpendicular to $3x + y + 8 = 0$." },
+              { "label": "D", "text": "$x + 3y - 6 = 0$", "isCorrect": false, "rationale": "Incorrect. The perpendicular slope is $+\\frac{1}{3}$, not $-\\frac{1}{3}$." }
+            ]
+          },
+          {
+            "id": 6,
+            "prompt": "What is the eccentricity (<em>eksentrisitas</em>) of the ellipse $\\frac{x^2}{25} + \\frac{y^2}{16} = 1$?",
+            "hint": "Eccentricity is $e = \\frac{c}{a}$ where $c = \\sqrt{a^2 - b^2}$.",
+            "options": [
+              { "label": "A", "text": "$\\frac{3}{5}$", "isCorrect": true, "rationale": "Here $a^2 = 25 \\Rightarrow a = 5$ and $b^2 = 16 \\Rightarrow b = 4$. Thus $c = \\sqrt{25 - 16} = 3$, and $e = \\frac{c}{a} = \\frac{3}{5}$." },
+              { "label": "B", "text": "$\\frac{4}{5}$", "isCorrect": false, "rationale": "Incorrect. $\\frac{4}{5}$ is $\\frac{b}{a}$; eccentricity uses $c = 3$ in the numerator." },
+              { "label": "C", "text": "$\\frac{5}{3}$", "isCorrect": false, "rationale": "Incorrect. For every ellipse, $0 < e < 1$, so $e = \\frac{c}{a} = \\frac{3}{5}$." },
+              { "label": "D", "text": "$\\frac{3}{4}$", "isCorrect": false, "rationale": "Incorrect. Divide $c = 3$ by $a = 5$, not $b = 4$." }
+            ]
+          },
+          {
+            "id": 7,
+            "prompt": "An ellipse centered at $(0, 0)$ has foci (<em>titik fokus</em>) at $(\\pm 3, 0)$ and vertices (<em>titik puncak</em>) at $(\\pm 5, 0)$. What is its equation?",
+            "hint": "With foci $(\\pm 3, 0)$ and vertices $(\\pm 5, 0)$, we have $c = 3$ and $a = 5$. Compute $b^2 = a^2 - c^2$.",
+            "options": [
+              { "label": "A", "text": "$\\frac{x^2}{25} + \\frac{y^2}{16} = 1$", "isCorrect": true, "rationale": "Here $a = 5 \\Rightarrow a^2 = 25$ and $c = 3 \\Rightarrow c^2 = 9$. Using $b^2 = a^2 - c^2 = 25 - 9 = 16$, we get $\\frac{x^2}{25} + \\frac{y^2}{16} = 1$." },
+              { "label": "B", "text": "$\\frac{x^2}{25} + \\frac{y^2}{9} = 1$", "isCorrect": false, "rationale": "Incorrect. $9$ is $c^2$, whereas the denominator under $y^2$ must be $b^2 = a^2 - c^2 = 16$." },
+              { "label": "C", "text": "$\\frac{x^2}{16} + \\frac{y^2}{25} = 1$", "isCorrect": false, "rationale": "Incorrect. Because the foci lie on the $x$-axis, $a^2 = 25$ belongs under $x^2$." },
+              { "label": "D", "text": "$\\frac{x^2}{25} + \\frac{y^2}{34} = 1$", "isCorrect": false, "rationale": "Incorrect. For an ellipse, $b^2 = a^2 - c^2$, not $a^2 + c^2$." }
+            ]
+          },
+          {
+            "id": 8,
+            "prompt": "The coordinates of the vertices (<em>titik puncak</em>) of the ellipse $16x^2 + 9y^2 = 144$ are ....",
+            "hint": "Divide by $144$ to get $\\frac{x^2}{9} + \\frac{y^2}{16} = 1$. Since $16 > 9$, the vertices lie on the $y$-axis.",
+            "options": [
+              { "label": "A", "text": "$(0, 4)$ and $(0, -4)$", "isCorrect": true, "rationale": "Dividing by $144$ gives $\\frac{x^2}{9} + \\frac{y^2}{16} = 1$. Here $a^2 = 16$ is under $y^2$, so $a = 4$ and the major vertices are $(0, \\pm 4)$." },
+              { "label": "B", "text": "$(3, 0)$ and $(-3, 0)$", "isCorrect": false, "rationale": "Incorrect. $(\\pm 3, 0)$ are the co-vertices (endpoints of the minor axis)." },
+              { "label": "C", "text": "$(4, 0)$ and $(-4, 0)$", "isCorrect": false, "rationale": "Incorrect. Because the larger denominator $16$ is under $y^2$, the vertices lie on the $y$-axis." },
+              { "label": "D", "text": "$(0, \\sqrt{7})$ and $(0, -\\sqrt{7})$", "isCorrect": false, "rationale": "Incorrect. $(0, \\pm \\sqrt{7})$ are the foci (<em>titik fokus</em>), not the vertices." }
+            ]
+          },
+          {
+            "id": 9,
+            "prompt": "A semi-elliptical arch bridge has a span (major axis) of $20\\text{ m}$ and a maximum height (semi-minor axis) of $6\\text{ m}$. How high is the arch at a point $8\\text{ m}$ from the center?",
+            "hint": "Model the arch with $\\frac{x^2}{10^2} + \\frac{y^2}{6^2} = 1$ ($y \\ge 0$) and substitute $x = 8$.",
+            "options": [
+              { "label": "A", "text": "$3.6\\text{ m}$", "isCorrect": true, "rationale": "With $a = 10$ and $b = 6$, the equation is $\\frac{x^2}{100} + \\frac{y^2}{36} = 1$. At $x = 8$: $\\frac{64}{100} + \\frac{y^2}{36} = 1 \\Rightarrow \\frac{y^2}{36} = \\frac{36}{100} \\Rightarrow y = \\frac{36}{10} = 3.6\\text{ m}$." },
+              { "label": "B", "text": "$4.8\\text{ m}$", "isCorrect": false, "rationale": "Incorrect. $4.8\\text{ m}$ is the height at $x = 6\\text{ m}$, not $x = 8\\text{ m}$." },
+              { "label": "C", "text": "$2.4\\text{ m}$", "isCorrect": false, "rationale": "Incorrect. $\\sqrt{1 - 0.64} = \\sqrt{0.36} = 0.6$, and $0.6 \\times 6 = 3.6\\text{ m}$." },
+              { "label": "D", "text": "$1.2\\text{ m}$", "isCorrect": false, "rationale": "Incorrect. Remember to take the square root of $0.36$ before multiplying by $6$." }
+            ]
+          },
+          {
+            "id": 10,
+            "prompt": "Find the equations of the tangent lines (<em>garis singgung</em>) to the ellipse $\\frac{x^2}{16} + \\frac{y^2}{9} = 1$ with slope $m = 1$.",
+            "hint": "Use $y = mx \\pm \\sqrt{a^2 m^2 + b^2}$ with $a^2 = 16$, $b^2 = 9$, and $m = 1$.",
+            "options": [
+              { "label": "A", "text": "$y = x + 5$ and $y = x - 5$", "isCorrect": true, "rationale": "Substituting $a^2 = 16$, $b^2 = 9$, and $m = 1$ into $y = mx \\pm \\sqrt{a^2 m^2 + b^2}$ gives $y = x \\pm \\sqrt{16(1) + 9} = x \\pm \\sqrt{25} = x \\pm 5$." },
+              { "label": "B", "text": "$y = x + 7$ and $y = x - 7$", "isCorrect": false, "rationale": "Incorrect. $\\sqrt{16 + 9} = \\sqrt{25} = 5$, not $4 + 3 = 7$." },
+              { "label": "C", "text": "$y = x + \\sqrt{7}$ and $y = x - \\sqrt{7}$", "isCorrect": false, "rationale": "Incorrect. The formula uses $a^2 m^2 + b^2 = 25$, not $a^2 - b^2 = 7$." },
+              { "label": "D", "text": "$y = x + 25$ and $y = x - 25$", "isCorrect": false, "rationale": "Incorrect. Take the square root of $25$ to get $\\pm 5$." }
+            ]
+          },
+          {
+            "id": 11,
+            "prompt": "What is the length of the latus rectum (<em>panjang latus rectum</em>) of the ellipse $\\frac{x^2}{36} + \\frac{y^2}{27} = 1$?",
+            "hint": "The latus rectum of an ellipse has length $\\frac{2b^2}{a}$.",
+            "options": [
+              { "label": "A", "text": "$9$", "isCorrect": true, "rationale": "Here $a^2 = 36 \\Rightarrow a = 6$ and $b^2 = 27$. The latus rectum length is $\\frac{2b^2}{a} = \\frac{2(27)}{6} = \\frac{54}{6} = 9$." },
+              { "label": "B", "text": "$4.5$", "isCorrect": false, "rationale": "Incorrect. $4.5$ is $\\frac{b^2}{a}$ (semi-latus rectum); multiply by $2$ for the full latus rectum." },
+              { "label": "C", "text": "$12$", "isCorrect": false, "rationale": "Incorrect. $12$ is the major axis length $2a$." },
+              { "label": "D", "text": "$6$", "isCorrect": false, "rationale": "Incorrect. $6$ is the focal distance $2c = 2\\sqrt{36 - 27} = 6$." }
+            ]
+          },
+          {
+            "id": 12,
+            "prompt": "For an ellipse, the sum of the distances from any point $P$ on the ellipse to its two foci $F_1(-4, 1)$ and $F_2(2, 1)$ is $10$. What is the equation of the ellipse?",
+            "hint": "By definition, the constant sum equals $2a = 10 \\Rightarrow a = 5$. The center is the midpoint of $F_1F_2$, and $2c = |F_1F_2|$.",
+            "options": [
+              { "label": "A", "text": "$\\frac{(x + 1)^2}{25} + \\frac{(y - 1)^2}{16} = 1$", "isCorrect": true, "rationale": "Center is $(\\frac{-4 + 2}{2}, 1) = (-1, 1)$. Also $2a = 10 \\Rightarrow a = 5$, and $c = 3$. Thus $b^2 = 25 - 9 = 16$, giving $\\frac{(x + 1)^2}{25} + \\frac{(y - 1)^2}{16} = 1$." },
+              { "label": "B", "text": "$\\frac{(x + 1)^2}{25} + \\frac{(y - 1)^2}{9} = 1$", "isCorrect": false, "rationale": "Incorrect. $9$ is $c^2$, whereas $b^2 = a^2 - c^2 = 16$." },
+              { "label": "C", "text": "$\\frac{(x - 1)^2}{25} + \\frac{(y - 1)^2}{16} = 1$", "isCorrect": false, "rationale": "Incorrect. The $x$-coordinate of the center is $-1$, so the numerator is $(x + 1)^2$." },
+              { "label": "D", "text": "$\\frac{(x + 1)^2}{100} + \\frac{(y - 1)^2}{64} = 1$", "isCorrect": false, "rationale": "Incorrect. $10 = 2a$, so $a = 5$ and $a^2 = 25$." }
+            ]
+          },
+          {
+            "id": 13,
+            "prompt": "Find the equation of the tangent line (<em>garis singgung</em>) to the ellipse $\\frac{x^2}{20} + \\frac{y^2}{5} = 1$ at the point $(2, 2)$ on the ellipse.",
+            "hint": "Use the splitting rule $\\frac{x_1 x}{20} + \\frac{y_1 y}{5} = 1$ with $(x_1, y_1) = (2, 2)$.",
+            "options": [
+              { "label": "A", "text": "$x + 4y - 10 = 0$", "isCorrect": true, "rationale": "Applying the splitting rule at $(2, 2)$: $\\frac{2x}{20} + \\frac{2y}{5} = 1 \\Rightarrow \\frac{x}{10} + \\frac{2y}{5} = 1$. Multiplying by $10$ gives $x + 4y = 10 \\Rightarrow x + 4y - 10 = 0$." },
+              { "label": "B", "text": "$4x + y - 10 = 0$", "isCorrect": false, "rationale": "Incorrect. $\\frac{2}{5} \\times 10 = 4$ multiplies $y$, not $x$." },
+              { "label": "C", "text": "$x + 4y - 20 = 0$", "isCorrect": false, "rationale": "Incorrect. $\\frac{2x}{20}$ simplifies to $\\frac{x}{10}$, so multiply through by $10$, not $20$." },
+              { "label": "D", "text": "$x - 4y + 6 = 0$", "isCorrect": false, "rationale": "Incorrect. Both coordinates $(2, 2)$ are positive, so both $x$ and $y$ terms have positive coefficients." }
+            ]
+          },
+          {
+            "id": 14,
+            "prompt": "Determine the position of the point $P(3, 2)$ relative to the ellipse $\\frac{x^2}{18} + \\frac{y^2}{8} = 1$.",
+            "hint": "Evaluate $K = \\frac{3^2}{18} + \\frac{2^2}{8}$ and compare $K$ with $1$.",
+            "options": [
+              { "label": "A", "text": "On the ellipse (<em>pada elips</em>)", "isCorrect": true, "rationale": "Substituting $(3, 2)$ gives $\\frac{9}{18} + \\frac{4}{8} = \\frac{1}{2} + \\frac{1}{2} = 1$. Since the value equals $1$, point $P(3, 2)$ lies directly on the ellipse." },
+              { "label": "B", "text": "Inside the ellipse (<em>di dalam elips</em>)", "isCorrect": false, "rationale": "Incorrect. Inside requires the sum to be strictly less than $1$." },
+              { "label": "C", "text": "Outside the ellipse (<em>di luar elips</em>)", "isCorrect": false, "rationale": "Incorrect. Outside requires the sum to be strictly greater than $1$." },
+              { "label": "D", "text": "At one of the foci (<em>di titik fokus</em>)", "isCorrect": false, "rationale": "Incorrect. The foci are at $(\\pm \\sqrt{10}, 0)$." }
+            ]
+          },
+          {
+            "id": 15,
+            "prompt": "What are the equations of the directrices (<em>persamaan direktriks</em>) of the ellipse $\\frac{x^2}{100} + \\frac{y^2}{64} = 1$?",
+            "hint": "For a horizontal ellipse centered at $(0, 0)$, the directrices are $x = \\pm \\frac{a^2}{c}$.",
+            "options": [
+              { "label": "A", "text": "$x = \\pm \\frac{50}{3}$", "isCorrect": true, "rationale": "Here $a^2 = 100$ and $b^2 = 64$, so $c = \\sqrt{100 - 64} = 6$. The directrices are $x = \\pm \\frac{a^2}{c} = \\pm \\frac{100}{6} = \\pm \\frac{50}{3}$." },
+              { "label": "B", "text": "$x = \\pm \\frac{32}{3}$", "isCorrect": false, "rationale": "Incorrect. Use $a^2 = 100$ in the numerator, not $b^2 = 64$." },
+              { "label": "C", "text": "$y = \\pm \\frac{50}{3}$", "isCorrect": false, "rationale": "Incorrect. Because the major axis is along the $x$-axis, the directrices are vertical lines $x = \\pm \\frac{a^2}{c}$." },
+              { "label": "D", "text": "$x = \\pm 6$", "isCorrect": false, "rationale": "Incorrect. $(\\pm 6, 0)$ are the foci, not the directrices." }
+            ]
+          },
+          {
+            "id": 16,
+            "prompt": "Find the equation of the ellipse centered at $(2, -1)$ with horizontal major axis of length $10$ and eccentricity $e = \\frac{3}{5}$.",
+            "hint": "$2a = 10 \\Rightarrow a = 5$, $c = ae = 3$, and $b^2 = a^2 - c^2$.",
+            "options": [
+              { "label": "A", "text": "$\\frac{(x - 2)^2}{25} + \\frac{(y + 1)^2}{16} = 1$", "isCorrect": true, "rationale": "With $a = 5$ and $e = \\frac{3}{5}$, we find $c = 3$ and $b^2 = 25 - 9 = 16$. Centered at $(2, -1)$ with horizontal major axis, the equation is $\\frac{(x - 2)^2}{25} + \\frac{(y + 1)^2}{16} = 1$." },
+              { "label": "B", "text": "$\\frac{(x - 2)^2}{16} + \\frac{(y + 1)^2}{25} = 1$", "isCorrect": false, "rationale": "Incorrect. Since the major axis is horizontal, $a^2 = 25$ goes under $(x - 2)^2$." },
+              { "label": "C", "text": "$\\frac{(x + 2)^2}{25} + \\frac{(y - 1)^2}{16} = 1$", "isCorrect": false, "rationale": "Incorrect. Center $(2, -1)$ gives $(x - 2)^2$ and $(y + 1)^2$." },
+              { "label": "D", "text": "$\\frac{(x - 2)^2}{25} + \\frac{(y + 1)^2}{9} = 1$", "isCorrect": false, "rationale": "Incorrect. $9$ is $c^2$, not $b^2 = 16$." }
+            ]
+          },
+          {
+            "id": 17,
+            "prompt": "The line $2x + y = k$ is tangent to (<em>menyinggung</em>) the ellipse $x^2 + 4y^2 = 8$. What are the values of $k$?",
+            "hint": "Rewrite the ellipse as $\\frac{x^2}{8} + \\frac{y^2}{2} = 1$ and the line as $y = -2x + k$, then use $k^2 = a^2 m^2 + b^2$.",
+            "options": [
+              { "label": "A", "text": "$k = \\pm \\sqrt{34}$", "isCorrect": true, "rationale": "Here $a^2 = 8$, $b^2 = 2$, and $m = -2$. Using $c^2 = a^2 m^2 + b^2$ gives $k^2 = 8(-2)^2 + 2 = 32 + 2 = 34 \\Rightarrow k = \\pm \\sqrt{34}$." },
+              { "label": "B", "text": "$k = \\pm \\sqrt{18}$", "isCorrect": false, "rationale": "Incorrect. Remember to square $m = -2$ to get $m^2 = 4$, so $8(4) + 2 = 34$." },
+              { "label": "C", "text": "$k = \\pm 6$", "isCorrect": false, "rationale": "Incorrect. $8(4) + 2 = 34$, not $36$." },
+              { "label": "D", "text": "$k = \\pm \\sqrt{10}$", "isCorrect": false, "rationale": "Incorrect. You forgot to multiply $a^2 = 8$ by $m^2 = 4$." }
+            ]
+          },
+          {
+            "id": 18,
+            "prompt": "What is the area (<em>luas</em>) of the ellipse $4x^2 + 9y^2 - 16x + 18y - 11 = 0$?",
+            "hint": "The area of an ellipse is $A = \\pi a b$. Complete the square to find $a$ and $b$.",
+            "options": [
+              { "label": "A", "text": "$6\\pi$", "isCorrect": true, "rationale": "Completing the square: $4(x - 2)^2 + 9(y + 1)^2 = 11 + 16 + 9 = 36 \\Rightarrow \\frac{(x - 2)^2}{9} + \\frac{(y + 1)^2}{4} = 1$. Thus $a = 3$, $b = 2$, and the area is $A = \\pi ab = \\pi(3)(2) = 6\\pi$." },
+              { "label": "B", "text": "$36\\pi$", "isCorrect": false, "rationale": "Incorrect. $36$ is $a^2 b^2$; take the square root to get $ab = 6$." },
+              { "label": "C", "text": "$12\\pi$", "isCorrect": false, "rationale": "Incorrect. Area is $\\pi ab = 6\\pi$, not $2\\pi ab$." },
+              { "label": "D", "text": "$5\\pi$", "isCorrect": false, "rationale": "Incorrect. Multiply $a$ and $b$ ($3 \\times 2 = 6$) rather than adding them." }
+            ]
+          },
+          {
+            "id": 19,
+            "prompt": "Find the equation of the tangent line (<em>garis singgung</em>) to the ellipse $x^2 + 3y^2 = 12$ that is parallel (<em>sejajar</em>) to the line $x + y - 5 = 0$.",
+            "hint": "Divide by $12$ to get $\\frac{x^2}{12} + \\frac{y^2}{4} = 1$, and use $y = mx \\pm \\sqrt{a^2 m^2 + b^2}$ with $m = -1$.",
+            "options": [
+              { "label": "A", "text": "$x + y - 4 = 0$ and $x + y + 4 = 0$", "isCorrect": true, "rationale": "With $a^2 = 12$, $b^2 = 4$, and $m = -1$: $y = -x \\pm \\sqrt{12(-1)^2 + 4} = -x \\pm \\sqrt{16} = -x \\pm 4$, giving $x + y - 4 = 0$ and $x + y + 4 = 0$." },
+              { "label": "B", "text": "$x + y - 16 = 0$ and $x + y + 16 = 0$", "isCorrect": false, "rationale": "Incorrect. Take the square root of $16$ to get $\\pm 4$." },
+              { "label": "C", "text": "$x - y - 4 = 0$ and $x - y + 4 = 0$", "isCorrect": false, "rationale": "Incorrect. A line parallel to $x + y - 5 = 0$ must have slope $-1$ ($x + y$)." },
+              { "label": "D", "text": "$x + y - 2\\sqrt{2} = 0$", "isCorrect": false, "rationale": "Incorrect. $a^2 m^2 + b^2 = 12 + 4 = 16$, not $12 - 4 = 8$." }
+            ]
+          },
+          {
+            "id": 20,
+            "prompt": "What are the coordinates of the foci (<em>titik fokus</em>) of the ellipse $25x^2 + 9y^2 - 100x - 54y - 44 = 0$?",
+            "hint": "Complete the square to get $\\frac{(x - 2)^2}{9} + \\frac{(y - 3)^2}{25} = 1$. Since $25 > 9$, the major axis is vertical.",
+            "options": [
+              { "label": "A", "text": "$(2, 7)$ and $(2, -1)$", "isCorrect": true, "rationale": "Completing the square: $25(x - 2)^2 + 9(y - 3)^2 = 44 + 100 + 81 = 225 \\Rightarrow \\frac{(x - 2)^2}{9} + \\frac{(y - 3)^2}{25} = 1$. Center is $(2, 3)$, $a^2 = 25$, $b^2 = 9$, and $c = 4$. Since the major axis is vertical, the foci are $(2, 3 \\pm 4) = (2, 7)$ and $(2, -1)$." },
+              { "label": "B", "text": "$(6, 3)$ and $(-2, 3)$", "isCorrect": false, "rationale": "Incorrect. Because $a^2 = 25$ is under $(y - 3)^2$, add/subtract $c = 4$ to the $y$-coordinate, not the $x$-coordinate." },
+              { "label": "C", "text": "$(2, 8)$ and $(2, -2)$", "isCorrect": false, "rationale": "Incorrect. $(2, 8)$ and $(2, -2)$ are the vertices ($3 \\pm 5$), whereas the foci use $c = 4$." },
+              { "label": "D", "text": "$(-2, 1)$ and $(-2, -7)$", "isCorrect": false, "rationale": "Incorrect. The center is $(2, 3)$, not $(-2, -3)$." }
+            ]
+          }
+        ]
+      },
+      "hyperbola": {
+        "id": "hyperbola",
+        "name": "Hyperbola (Hiperbola)",
+        "shortName": "Hyperbola",
+        "indonesianName": "Hiperbola",
+        "description": "Vertices, foci, asymptotes, transverse/conjugate axes, tangents",
+        "formulaTag": "\\frac{(x - h)^2}{a^2} - \\frac{(y - k)^2}{b^2} = 1",
+        "questions": [
+          {
+            "id": 1,
+            "prompt": "The coordinates of the vertices (<em>titik puncak</em>) of the hyperbola $x^2 - 4y^2 - 12x - 24y - 16 = 0$ are ....",
+            "hint": "Complete the square to get $\\frac{(x - 6)^2}{16} - \\frac{(y + 3)^2}{4} = 1$, then use $(h \\pm a, k)$.",
+            "options": [
+              { "label": "A", "text": "$(10, -3)$ and $(2, -3)$", "isCorrect": true, "rationale": "Grouping terms: $(x^2 - 12x + 36) - 4(y^2 + 6y + 9) = 16 + 36 - 36 = 16$. Dividing by $16$ gives $\\frac{(x - 6)^2}{16} - \\frac{(y + 3)^2}{4} = 1$, so center is $(6, -3)$ and $a = 4$. Thus the vertices are $(6 \\pm 4, -3) = (10, -3)$ and $(2, -3)$." },
+              { "label": "B", "text": "$(8, -3)$ and $(4, -3)$", "isCorrect": false, "rationale": "Incorrect. Here $a = \\sqrt{16} = 4$, not $2$." },
+              { "label": "C", "text": "$(6, 1)$ and $(6, -7)$", "isCorrect": false, "rationale": "Incorrect. The transverse axis is horizontal along $y = -3$, so add/subtract $a = 4$ to $x = 6$." },
+              { "label": "D", "text": "$(6, -1)$ and $(6, -5)$", "isCorrect": false, "rationale": "Incorrect. $(6, -1)$ and $(6, -5)$ are the endpoints of the conjugate axis ($b = 2$)." }
+            ]
+          },
+          {
+            "id": 2,
+            "prompt": "Given that a hyperbola has vertices (<em>titik puncak</em>) at $(4, 0)$ and $(-4, 0)$. If one of the equations of its asymptotes (<em>persamaan asimtot</em>) is $2x + y = 0$, the equation of the hyperbola is ....",
+            "hint": "From vertices $(\\pm 4, 0)$, we have $a = 4$. The asymptote $y = -2x$ gives $\\frac{b}{a} = 2 \\Rightarrow b = 8$.",
+            "options": [
+              { "label": "A", "text": "$16y^2 - x^2 = 64$", "isCorrect": false, "rationale": "Incorrect. Because the vertices $(\\pm 4, 0)$ lie on the $x$-axis, the $x^2$ term must be positive." },
+              { "label": "B", "text": "$4y^2 - x^2 = 64$", "isCorrect": false, "rationale": "Incorrect. The $x^2$ term must be positive for a horizontal hyperbola." },
+              { "label": "C", "text": "$4x^2 - y^2 = 64$", "isCorrect": true, "rationale": "Vertices $(\\pm 4, 0)$ give $a = 4$ ($a^2 = 16$). From asymptote $y = -2x$, $\\frac{b}{a} = 2 \\Rightarrow b = 8$ ($b^2 = 64$). Thus $\\frac{x^2}{16} - \\frac{y^2}{64} = 1$. Multiplying by $64$ yields $4x^2 - y^2 = 64$." },
+              { "label": "D", "text": "$x^2 - 4y^2 = 64$", "isCorrect": false, "rationale": "Incorrect. You used $\\frac{b}{a} = \\frac{1}{2}$ instead of $\\frac{b}{a} = 2$." }
+            ]
+          },
+          {
+            "id": 3,
+            "prompt": "The equations of the tangent lines (<em>garis singgung</em>) to the hyperbola $\\frac{y^2}{25} - \\frac{x^2}{9} = 1$ that are perpendicular (<em>tegak lurus</em>) to the line $x + y + 5 = 0$ are ....",
+            "hint": "For a vertical hyperbola $\\frac{y^2}{a^2} - \\frac{x^2}{b^2} = 1$, tangent lines with slope $m$ are $y = mx \\pm \\sqrt{a^2 - b^2 m^2}$.",
+            "options": [
+              { "label": "A", "text": "$y = x + 2$ and $y = x - 2$", "isCorrect": false, "rationale": "Incorrect. $\\sqrt{25 - 9(1)^2} = \\sqrt{16} = 4$, not $2$." },
+              { "label": "B", "text": "$y = x + 4$ and $y = x - 4$", "isCorrect": true, "rationale": "The perpendicular slope to $x + y + 5 = 0$ is $m = 1$. With $a^2 = 25$ and $b^2 = 9$, $y = mx \\pm \\sqrt{a^2 - b^2 m^2} = x \\pm \\sqrt{25 - 9(1)} = x \\pm 4$." },
+              { "label": "C", "text": "$y = x + 5$ and $y = x - 5$", "isCorrect": false, "rationale": "Incorrect. Remember to subtract $b^2 m^2 = 9$ from $a^2 = 25$ inside the square root." },
+              { "label": "D", "text": "$y = x + \\sqrt{34}$ and $y = x - \\sqrt{34}$", "isCorrect": false, "rationale": "Incorrect. For a hyperbola, use $a^2 - b^2 m^2 = 16$, not $a^2 + b^2 m^2 = 34$." }
+            ]
+          },
+          {
+            "id": 4,
+            "prompt": "Given the hyperbola $9x^2 - 16y^2 - 18x - 64y - 199 = 0$. What are the coordinates of its center (<em>titik pusat</em>) and foci (<em>titik fokus</em>)?",
+            "hint": "Complete the square to obtain $\\frac{(x - 1)^2}{16} - \\frac{(y + 2)^2}{9} = 1$, then compute $c = \\sqrt{a^2 + b^2}$.",
+            "options": [
+              { "label": "A", "text": "Center $(1, -2)$, foci $(6, -2)$ and $(-4, -2)$", "isCorrect": true, "rationale": "Grouping terms: $9(x - 1)^2 - 16(y + 2)^2 = 199 + 9 - 64 = 144 \\Rightarrow \\frac{(x - 1)^2}{16} - \\frac{(y + 2)^2}{9} = 1$. Center is $(1, -2)$, $a^2 = 16$, $b^2 = 9$, and $c = \\sqrt{16 + 9} = 5$. The foci are $(1 \\pm 5, -2)$, i.e., $(6, -2)$ and $(-4, -2)$." },
+              { "label": "B", "text": "Center $(1, -2)$, foci $(5, -2)$ and $(-3, -2)$", "isCorrect": false, "rationale": "Incorrect. $(5, -2)$ and $(-3, -2)$ are the vertices ($1 \\pm 4$); the foci use $c = 5$." },
+              { "label": "C", "text": "Center $(-1, 2)$, foci $(4, 2)$ and $(-6, 2)$", "isCorrect": false, "rationale": "Incorrect. The center is $(1, -2)$, not $(-1, 2)$." },
+              { "label": "D", "text": "Center $(1, -2)$, foci $(1, 3)$ and $(1, -7)$", "isCorrect": false, "rationale": "Incorrect. Because $(x - 1)^2$ is positive, the transverse axis is horizontal along $y = -2$." }
+            ]
+          },
+          {
+            "id": 5,
+            "prompt": "A hyperbola has vertices (<em>titik puncak</em>) at $(3, 3)$ and $(3, -1)$. If one of its foci (<em>titik fokus</em>) is $(3, 5)$, what is the equation of the hyperbola?",
+            "hint": "The transverse axis is vertical along $x = 3$. Find the midpoint for $(h, k)$, then $a = 2$, $c = 4$, and $b^2 = c^2 - a^2$.",
+            "options": [
+              { "label": "A", "text": "$\\frac{(y - 1)^2}{4} - \\frac{(x - 3)^2}{12} = 1$", "isCorrect": true, "rationale": "Center is the midpoint of $(3, 3)$ and $(3, -1)$, which is $(3, 1)$. Then $a = 3 - 1 = 2$ ($a^2 = 4$) and $c = 5 - 1 = 4$ ($c^2 = 16$), so $b^2 = c^2 - a^2 = 16 - 4 = 12$. Because it opens vertically, $\\frac{(y - 1)^2}{4} - \\frac{(x - 3)^2}{12} = 1$." },
+              { "label": "B", "text": "$\\frac{(x - 3)^2}{4} - \\frac{(y - 1)^2}{12} = 1$", "isCorrect": false, "rationale": "Incorrect. Since the vertices share $x = 3$, the hyperbola opens vertically, so $(y - 1)^2$ must be positive." },
+              { "label": "C", "text": "$\\frac{(y - 1)^2}{4} - \\frac{(x - 3)^2}{16} = 1$", "isCorrect": false, "rationale": "Incorrect. $16$ is $c^2$, whereas the second denominator is $b^2 = c^2 - a^2 = 12$." },
+              { "label": "D", "text": "$\\frac{(y - 1)^2}{4} - \\frac{(x - 3)^2}{20} = 1$", "isCorrect": false, "rationale": "Incorrect. For a hyperbola, $c^2 = a^2 + b^2 \\Rightarrow b^2 = 16 - 4 = 12$, not $16 + 4 = 20$." }
+            ]
+          },
+          {
+            "id": 6,
+            "prompt": "What are the equations of the asymptotes (<em>persamaan asimtot</em>) of the hyperbola $\\frac{(x - 2)^2}{9} - \\frac{(y + 1)^2}{16} = 1$?",
+            "hint": "Set the right-hand side to $0$: $\\frac{(x - 2)^2}{9} = \\frac{(y + 1)^2}{16} \\Rightarrow y + 1 = \\pm \\frac{4}{3}(x - 2)$.",
+            "options": [
+              { "label": "A", "text": "$4x - 3y - 11 = 0$ and $4x + 3y - 5 = 0$", "isCorrect": true, "rationale": "From $y + 1 = \\pm \\frac{4}{3}(x - 2)$, multiply by $3$: $3y + 3 = 4x - 8 \\Rightarrow 4x - 3y - 11 = 0$, and $3y + 3 = -4x + 8 \\Rightarrow 4x + 3y - 5 = 0$." },
+              { "label": "B", "text": "$3x - 4y - 10 = 0$ and $3x + 4y - 2 = 0$", "isCorrect": false, "rationale": "Incorrect. The slope is $\\pm \\frac{b}{a} = \\pm \\frac{4}{3}$, not $\\pm \\frac{3}{4}$." },
+              { "label": "C", "text": "$4x - 3y + 11 = 0$ and $4x + 3y + 5 = 0$", "isCorrect": false, "rationale": "Incorrect. Check the signs when moving terms to one side." },
+              { "label": "D", "text": "$16x - 9y - 41 = 0$ and $16x + 9y - 23 = 0$", "isCorrect": false, "rationale": "Incorrect. Take the square roots of $16$ and $9$ to get $\\frac{4}{3}$." }
+            ]
+          },
+          {
+            "id": 7,
+            "prompt": "The equation of the tangent line (<em>garis singgung</em>) to the hyperbola $4x^2 - y^2 = 12$ at the point $(2, 2)$ on the hyperbola is ....",
+            "hint": "Use the splitting rule $4x_1 x - y_1 y = 12$ with $(x_1, y_1) = (2, 2)$.",
+            "options": [
+              { "label": "A", "text": "$4x - y - 6 = 0$", "isCorrect": true, "rationale": "Splitting at $(2, 2)$: $4(2)x - (2)y = 12 \\Rightarrow 8x - 2y = 12$. Dividing by $2$ gives $4x - y - 6 = 0$." },
+              { "label": "B", "text": "$4x + y - 10 = 0$", "isCorrect": false, "rationale": "Incorrect. Preserve the minus sign from $4x^2 - y^2 = 12$." },
+              { "label": "C", "text": "$4x - y - 12 = 0$", "isCorrect": false, "rationale": "Incorrect. Remember to divide $12$ by $2$ when simplifying $8x - 2y = 12$." },
+              { "label": "D", "text": "$2x - y - 2 = 0$", "isCorrect": false, "rationale": "Incorrect. $4(2)x = 8x$, which simplifies to $4x$ upon dividing by $2$." }
+            ]
+          },
+          {
+            "id": 8,
+            "prompt": "What is the eccentricity (<em>eksentrisitas</em>) of the hyperbola $\\frac{x^2}{9} - \\frac{y^2}{16} = 1$?",
+            "hint": "For a hyperbola, $c = \\sqrt{a^2 + b^2}$ and $e = \\frac{c}{a} > 1$.",
+            "options": [
+              { "label": "A", "text": "$\\frac{5}{3}$", "isCorrect": true, "rationale": "Here $a^2 = 9 \\Rightarrow a = 3$ and $b^2 = 16 \\Rightarrow b = 4$. Thus $c = \\sqrt{9 + 16} = 5$, and $e = \\frac{c}{a} = \\frac{5}{3}$." },
+              { "label": "B", "text": "$\\frac{5}{4}$", "isCorrect": false, "rationale": "Incorrect. Divide $c = 5$ by $a = 3$ (under the positive $x^2$ term), not $b = 4$." },
+              { "label": "C", "text": "$\\frac{3}{5}$", "isCorrect": false, "rationale": "Incorrect. For a hyperbola, $e = \\frac{c}{a}$ is always greater than $1$." },
+              { "label": "D", "text": "$\\frac{\\sqrt{7}}{3}$", "isCorrect": false, "rationale": "Incorrect. Use $c = \\sqrt{a^2 + b^2} = 5$, not $\\sqrt{b^2 - a^2}$." }
+            ]
+          },
+          {
+            "id": 9,
+            "prompt": "What are the lengths of the transverse axis (<em>sumbu utama</em>) and conjugate axis (<em>sumbu sekawan</em>) of the hyperbola $25y^2 - 9x^2 = 225$?",
+            "hint": "Divide by $225$ to get $\\frac{y^2}{9} - \\frac{x^2}{25} = 1$. Here $a^2 = 9$ and $b^2 = 25$.",
+            "options": [
+              { "label": "A", "text": "Transverse axis $6$, conjugate axis $10$", "isCorrect": true, "rationale": "Dividing by $225$ yields $\\frac{y^2}{9} - \\frac{x^2}{25} = 1$. Since $y^2$ is positive, $a = 3$ (transverse axis $2a = 6$) and $b = 5$ (conjugate axis $2b = 10$)." },
+              { "label": "B", "text": "Transverse axis $10$, conjugate axis $6$", "isCorrect": false, "rationale": "Incorrect. For a hyperbola, $a$ is determined by the positive term ($y^2 / 9$), not whichever denominator is larger." },
+              { "label": "C", "text": "Transverse axis $3$, conjugate axis $5$", "isCorrect": false, "rationale": "Incorrect. $3$ and $5$ are the semi-axes $a$ and $b$; full axis lengths are $2a = 6$ and $2b = 10$." },
+              { "label": "D", "text": "Transverse axis $9$, conjugate axis $25$", "isCorrect": false, "rationale": "Incorrect. Take square roots of $9$ and $25$ first, then double them." }
+            ]
+          },
+          {
+            "id": 10,
+            "prompt": "What is the length of the latus rectum (<em>panjang latus rectum</em>) of the hyperbola $\\frac{x^2}{16} - \\frac{y^2}{20} = 1$?",
+            "hint": "Just like an ellipse, the latus rectum of a hyperbola has length $\\frac{2b^2}{a}$.",
+            "options": [
+              { "label": "A", "text": "$10$", "isCorrect": true, "rationale": "Here $a^2 = 16 \\Rightarrow a = 4$ and $b^2 = 20$. The length of the latus rectum is $\\frac{2b^2}{a} = \\frac{2(20)}{4} = 10$." },
+              { "label": "B", "text": "$5$", "isCorrect": false, "rationale": "Incorrect. $5$ is $\\frac{b^2}{a}$ (semi-latus rectum); multiply by $2$." },
+              { "label": "C", "text": "$8$", "isCorrect": false, "rationale": "Incorrect. $8$ is the transverse axis length $2a$." },
+              { "label": "D", "text": "$12$", "isCorrect": false, "rationale": "Incorrect. $12$ is $2c = 2\\sqrt{16 + 20} = 12$." }
+            ]
+          },
+          {
+            "id": 11,
+            "prompt": "Find the equations of the tangent lines (<em>garis singgung</em>) to the hyperbola $\\frac{x^2}{20} - \\frac{y^2}{5} = 1$ that are parallel (<em>sejajar</em>) to the line $x - y + 3 = 0$.",
+            "hint": "For $\\frac{x^2}{a^2} - \\frac{y^2}{b^2} = 1$, tangent lines with slope $m$ are $y = mx \\pm \\sqrt{a^2 m^2 - b^2}$.",
+            "options": [
+              { "label": "A", "text": "$y = x + \\sqrt{15}$ and $y = x - \\sqrt{15}$", "isCorrect": true, "rationale": "Here $a^2 = 20$, $b^2 = 5$, and $m = 1$. Thus $y = x \\pm \\sqrt{20(1)^2 - 5} = x \\pm \\sqrt{15}$." },
+              { "label": "B", "text": "$y = x + 5$ and $y = x - 5$", "isCorrect": false, "rationale": "Incorrect. Subtract $b^2 = 5$ from $a^2 m^2 = 20$ rather than adding them." },
+              { "label": "C", "text": "$y = -x + \\sqrt{15}$ and $y = -x - \\sqrt{15}$", "isCorrect": false, "rationale": "Incorrect. A line parallel to $x - y + 3 = 0$ has slope $+1$, not $-1$." },
+              { "label": "D", "text": "$y = x + 15$ and $y = x - 15$", "isCorrect": false, "rationale": "Incorrect. Take the square root of $15$ to get $\\pm \\sqrt{15}$." }
+            ]
+          },
+          {
+            "id": 12,
+            "prompt": "What are the equations of the directrices (<em>persamaan direktriks</em>) of the hyperbola $\\frac{x^2}{16} - \\frac{y^2}{9} = 1$?",
+            "hint": "For a horizontal hyperbola centered at $(0, 0)$, the directrices are $x = \\pm \\frac{a^2}{c}$.",
+            "options": [
+              { "label": "A", "text": "$x = \\pm \\frac{16}{5}$", "isCorrect": true, "rationale": "Here $a^2 = 16$, $b^2 = 9$, and $c = \\sqrt{16 + 9} = 5$. Thus the directrices are $x = \\pm \\frac{a^2}{c} = \\pm \\frac{16}{5}$." },
+              { "label": "B", "text": "$x = \\pm \\frac{9}{5}$", "isCorrect": false, "rationale": "Incorrect. Use $a^2 = 16$ in the numerator, not $b^2 = 9$." },
+              { "label": "C", "text": "$y = \\pm \\frac{16}{5}$", "isCorrect": false, "rationale": "Incorrect. Since the transverse axis is along the $x$-axis, the directrices are $x = \\pm \\frac{a^2}{c}$." },
+              { "label": "D", "text": "$x = \\pm 5$", "isCorrect": false, "rationale": "Incorrect. $(\\pm 5, 0)$ are the foci, not the directrices." }
+            ]
+          },
+          {
+            "id": 13,
+            "prompt": "What is the angle between the two asymptotes (<em>sudut antara dua asimtot</em>) of the rectangular hyperbola $x^2 - y^2 = 25$?",
+            "hint": "Find the slopes of the asymptotes $y = \\pm x$.",
+            "options": [
+              { "label": "A", "text": "$90^\\circ$", "isCorrect": true, "rationale": "The asymptotes of $x^2 - y^2 = 25$ are $y = x$ (slope $1$) and $y = -x$ (slope $-1$). Since $m_1 m_2 = (1)(-1) = -1$, they are perpendicular ($90^\\circ$)." },
+              { "label": "B", "text": "$45^\\circ$", "isCorrect": false, "rationale": "Incorrect. Each asymptote makes a $45^\\circ$ angle with the axes, so the angle between them is $45^\\circ + 45^\\circ = 90^\\circ$." },
+              { "label": "C", "text": "$60^\\circ$", "isCorrect": false, "rationale": "Incorrect. Because $a = b = 5$, the asymptotes are perpendicular ($90^\\circ$)." },
+              { "label": "D", "text": "$30^\\circ$", "isCorrect": false, "rationale": "Incorrect. Slopes $+1$ and $-1$ form a $90^\\circ$ angle." }
+            ]
+          },
+          {
+            "id": 14,
+            "prompt": "The absolute difference of the distances from any point $P$ on a hyperbola to its two foci $F_1(-5, 0)$ and $F_2(5, 0)$ is $6$. What is the equation of the hyperbola?",
+            "hint": "By definition, the constant difference equals $2a = 6 \\Rightarrow a = 3$, and $c = 5$. Compute $b^2 = c^2 - a^2$.",
+            "options": [
+              { "label": "A", "text": "$\\frac{x^2}{9} - \\frac{y^2}{16} = 1$", "isCorrect": true, "rationale": "Here $2a = 6 \\Rightarrow a = 3$ ($a^2 = 9$) and $c = 5$ ($c^2 = 25$). Thus $b^2 = c^2 - a^2 = 25 - 9 = 16$, giving $\\frac{x^2}{9} - \\frac{y^2}{16} = 1$." },
+              { "label": "B", "text": "$\\frac{x^2}{9} - \\frac{y^2}{25} = 1$", "isCorrect": false, "rationale": "Incorrect. $25$ is $c^2$, whereas $b^2 = c^2 - a^2 = 16$." },
+              { "label": "C", "text": "$\\frac{x^2}{36} - \\frac{y^2}{64} = 1$", "isCorrect": false, "rationale": "Incorrect. $6 = 2a$, so $a = 3$ and $a^2 = 9$." },
+              { "label": "D", "text": "$\\frac{y^2}{9} - \\frac{x^2}{16} = 1$", "isCorrect": false, "rationale": "Incorrect. Because the foci $(\\pm 5, 0)$ lie on the $x$-axis, $x^2$ is the positive term." }
+            ]
+          },
+          {
+            "id": 15,
+            "prompt": "Find the equation of the tangent line (<em>garis singgung</em>) to the hyperbola $\\frac{(x - 1)^2}{9} - \\frac{(y + 2)^2}{4} = 1$ at the point $(4, -2)$ on the hyperbola.",
+            "hint": "Notice $(4, -2)$ is a vertex of the hyperbola! At a horizontal vertex $(h + a, k)$, the tangent line is vertical.",
+            "options": [
+              { "label": "A", "text": "$x = 4$", "isCorrect": true, "rationale": "Using the splitting rule at $(4, -2)$: $\\frac{(4 - 1)(x - 1)}{9} - \\frac{(-2 + 2)(y + 2)}{4} = 1 \\Rightarrow \\frac{3(x - 1)}{9} - 0 = 1 \\Rightarrow x - 1 = 3 \\Rightarrow x = 4$." },
+              { "label": "B", "text": "$y = -2$", "isCorrect": false, "rationale": "Incorrect. $y = -2$ is the transverse axis passing through $(4, -2)$; the tangent at $(4, -2)$ is vertical ($x = 4$)." },
+              { "label": "C", "text": "$x = -2$", "isCorrect": false, "rationale": "Incorrect. $x = -2$ is the tangent at the left vertex $(-2, -2)$." },
+              { "label": "D", "text": "$3x - 2y - 16 = 0$", "isCorrect": false, "rationale": "Incorrect. Because $y_1 = -2 = k$, the $y$-term vanishes completely." }
+            ]
+          },
+          {
+            "id": 16,
+            "prompt": "What is the conjugate hyperbola (<em>hiperbola sekawan</em>) of $\\frac{x^2}{9} - \\frac{y^2}{4} = 1$?",
+            "hint": "To obtain the conjugate hyperbola, negate the left-hand side (swap the $+1$ and $-1$ signs).",
+            "options": [
+              { "label": "A", "text": "$\\frac{y^2}{4} - \\frac{x^2}{9} = 1$", "isCorrect": true, "rationale": "The conjugate hyperbola shares the same asymptotes but opens along the perpendicular axis: $\\frac{y^2}{4} - \\frac{x^2}{9} = 1$ (equivalently $\\frac{x^2}{9} - \\frac{y^2}{4} = -1$)." },
+              { "label": "B", "text": "$\\frac{x^2}{4} - \\frac{y^2}{9} = 1$", "isCorrect": false, "rationale": "Incorrect. Swapping $9$ and $4$ changes the asymptotes from $y = \\pm \\frac{2}{3}x$ to $y = \\pm \\frac{3}{2}x$." },
+              { "label": "C", "text": "$\\frac{x^2}{9} + \\frac{y^2}{4} = 1$", "isCorrect": false, "rationale": "Incorrect. Changing $-$ to $+$ turns the hyperbola into an ellipse." },
+              { "label": "D", "text": "$\\frac{y^2}{9} - \\frac{x^2}{4} = 1$", "isCorrect": false, "rationale": "Incorrect. Keep $9$ beneath $x^2$ and $4$ beneath $y^2$ while reversing the overall sign." }
+            ]
+          },
+          {
+            "id": 17,
+            "prompt": "For what value of $k$ does the hyperbola $4x^2 - 9y^2 - 8x + 36y + k = 0$ degenerate into a pair of intersecting lines (its asymptotes)?",
+            "hint": "Complete the square: $4(x - 1)^2 - 9(y - 2)^2 = -k + 4 - 36$. Degeneracy occurs when the right-hand side equals $0$.",
+            "options": [
+              { "label": "A", "text": "$k = -32$", "isCorrect": true, "rationale": "Completing the square: $4(x^2 - 2x + 1) - 9(y^2 - 4y + 4) = -k + 4 - 36 = -k - 32$. For two intersecting lines, $-k - 32 = 0 \\Rightarrow k = -32$." },
+              { "label": "B", "text": "$k = 32$", "isCorrect": false, "rationale": "Incorrect. $-k - 32 = 0$ solves to $k = -32$, not $+32$." },
+              { "label": "C", "text": "$k = -40$", "isCorrect": false, "rationale": "Incorrect. Note that $-9(4) = -36$ is subtracted, so $+4 - 36 = -32$." },
+              { "label": "D", "text": "$k = 40$", "isCorrect": false, "rationale": "Incorrect. Check $+4 - 36 = -32$." }
+            ]
+          },
+          {
+            "id": 18,
+            "prompt": "The line $y = 2x + c$ is tangent to (<em>menyinggung</em>) the hyperbola $\\frac{x^2}{4} - \\frac{y^2}{7} = 1$. What are the values of $c$?",
+            "hint": "Use $c^2 = a^2 m^2 - b^2$ with $a^2 = 4$, $b^2 = 7$, and $m = 2$.",
+            "options": [
+              { "label": "A", "text": "$c = \\pm 3$", "isCorrect": true, "rationale": "Substituting $a^2 = 4$, $b^2 = 7$, and $m = 2$ into $c^2 = a^2 m^2 - b^2$ gives $c^2 = 4(2)^2 - 7 = 16 - 7 = 9 \\Rightarrow c = \\pm 3$." },
+              { "label": "B", "text": "$c = \\pm \\sqrt{23}$", "isCorrect": false, "rationale": "Incorrect. Subtract $b^2 = 7$ from $a^2 m^2 = 16$ rather than adding them." },
+              { "label": "C", "text": "$c = \\pm 1$", "isCorrect": false, "rationale": "Incorrect. Remember to square $m = 2$ ($4 \\times 4 = 16$)." },
+              { "label": "D", "text": "$c = \\pm 9$", "isCorrect": false, "rationale": "Incorrect. Take the square root of $9$ to get $\\pm 3$." }
+            ]
+          },
+          {
+            "id": 19,
+            "prompt": "What are the coordinates of the foci (<em>titik fokus</em>) of the hyperbola $y^2 - x^2 = 8$?",
+            "hint": "Rewrite as $\\frac{y^2}{8} - \\frac{x^2}{8} = 1$. Here $a^2 = 8$, $b^2 = 8$, and $c = \\sqrt{a^2 + b^2}$.",
+            "options": [
+              { "label": "A", "text": "$(0, 4)$ and $(0, -4)$", "isCorrect": true, "rationale": "With $a^2 = 8$ and $b^2 = 8$, we get $c = \\sqrt{8 + 8} = \\sqrt{16} = 4$. Since $y^2$ is positive, the foci lie on the $y$-axis at $(0, \\pm 4)$." },
+              { "label": "B", "text": "$(4, 0)$ and $(-4, 0)$", "isCorrect": false, "rationale": "Incorrect. Because $y^2$ is the positive term, the foci lie on the $y$-axis." },
+              { "label": "C", "text": "$(0, 2\\sqrt{2})$ and $(0, -2\\sqrt{2})$", "isCorrect": false, "rationale": "Incorrect. $(0, \\pm 2\\sqrt{2})$ are the vertices; the foci use $c = 4$." },
+              { "label": "D", "text": "$(0, 8)$ and $(0, -8)$", "isCorrect": false, "rationale": "Incorrect. Take the square root of $c^2 = 16$ to get $c = 4$." }
+            ]
+          },
+          {
+            "id": 20,
+            "prompt": "Find the intersection points (<em>titik potong</em>) between the hyperbola $x^2 - y^2 = 9$ and the line $x - 2y = 3$.",
+            "hint": "Substitute $x = 2y + 3$ into $x^2 - y^2 = 9$ and solve for $y$.",
+            "options": [
+              { "label": "A", "text": "$(3, 0)$ and $(-5, -4)$", "isCorrect": true, "rationale": "Substituting $x = 2y + 3$ gives $(2y + 3)^2 - y^2 = 9 \\Rightarrow 4y^2 + 12y + 9 - y^2 = 9 \\Rightarrow 3y^2 + 12y = 0 \\Rightarrow 3y(y + 4) = 0$. Thus $y = 0 \\Rightarrow x = 3$, and $y = -4 \\Rightarrow x = -5$." },
+              { "label": "B", "text": "$(3, 0)$ and $(5, 4)$", "isCorrect": false, "rationale": "Incorrect. $3y(y + 4) = 0$ gives $y = -4$ (so $x = 2(-4) + 3 = -5$), not $y = +4$." },
+              { "label": "C", "text": "$(-3, 0)$ and $(5, 1)$", "isCorrect": false, "rationale": "Incorrect. $(-3, 0)$ does not satisfy $x - 2y = 3$." },
+              { "label": "D", "text": "$(3, 0)$ only", "isCorrect": false, "rationale": "Incorrect. The quadratic $3y^2 + 12y = 0$ has two roots: $y = 0$ and $y = -4$." }
+            ]
+          }
+        ]
+      }
+    }
+  }
+  </script>
+
+  <script>
+    // =========================================================================
+    // QUIZ APPLICATION CONTROLLER
+    // =========================================================================
+    const rawJsonEl = document.getElementById("quiz-data");
+    const quizData = JSON.parse(rawJsonEl.textContent);
+
+    // State per topic so users can seamlessly extend practice (+10 new questions)
+    const topicProgress = {
+      circle: { batchIndex: 0, order: [] },
+      parabola: { batchIndex: 0, order: [] },
+      ellipse: { batchIndex: 0, order: [] },
+      hyperbola: { batchIndex: 0, order: [] }
+    };
+
+    let activeTopicId = null;
+    let activeQuestions = [];     // Current 10-question slice
+    let currentIndex = 0;         // 0..9
+    let userAnswers = {};         // { [qIdx]: optIdx }
+    let hintVisible = {};         // { [qIdx]: boolean }
+    let showAllRationales = {};   // { [qIdx]: boolean }
+
+    // DOM References
+    const startScreenViewEl = document.getElementById("startScreenView");
+    const quizShellViewEl = document.getElementById("quizShellView");
+    const topicCardsGridEl = document.getElementById("topicCardsGrid");
+
+    const activeTopicTitleEl = document.getElementById("activeTopicTitle");
+    const activeBatchSubtitleEl = document.getElementById("activeBatchSubtitle");
+    const segmentBarEl = document.getElementById("segmentBar");
+    const progressCounterEl = document.getElementById("progressCounter");
+    const wrongCountBadgeEl = document.getElementById("wrongCountBadge");
+    const correctCountBadgeEl = document.getElementById("correctCountBadge");
+
+    const quizMainViewEl = document.getElementById("quizMainView");
+    const summaryViewEl = document.getElementById("summaryView");
+    const bottomNavBarEl = document.getElementById("bottomNavBar");
+
+    const questionLabelEl = document.getElementById("questionLabel");
+    const questionPromptEl = document.getElementById("questionPrompt");
+    const optionsListEl = document.getElementById("optionsList");
+
+    const hintToggleBtnEl = document.getElementById("hintToggleBtn");
+    const hintToggleLabelEl = document.getElementById("hintToggleLabel");
+    const hintBoxEl = document.getElementById("hintBox");
+    const hintTextEl = document.getElementById("hintText");
+    const toggleAllRationalesBtnEl = document.getElementById("toggleAllRationalesBtn");
+
+    const summaryLinkBtnEl = document.getElementById("summaryLinkBtn");
+    const backBtnEl = document.getElementById("backBtn");
+    const nextBtnEl = document.getElementById("nextBtn");
+
+    // Typeset LaTeX with KaTeX safely
+    function typesetMath(container) {
+      if (typeof renderMathInElement === "function" && container) {
+        renderMathInElement(container, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    function shuffleIndices(n) {
+      const arr = Array.from({ length: n }, (_, i) => i);
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    // Build the 4 topic cards on the Start Screen
+    function renderStartScreen() {
+      topicCardsGridEl.innerHTML = "";
+      const topicOrder = ["circle", "parabola", "ellipse", "hyperbola"];
+
+      topicOrder.forEach((key, idx) => {
+        const t = quizData.topics[key];
+        const prog = topicProgress[key];
+        const completedSets = prog.batchIndex;
+
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "group text-left rounded-3xl bg-[#f1f3f4] hover:bg-[#e8eaed] border border-transparent hover:border-[#dadce0] p-5 sm:p-6 transition-all flex flex-col justify-between gap-4 cursor-pointer active:scale-[0.995]";
+
+        const badgeText = completedSets > 0
+          ? `Set ${completedSets + 1} ready`
+          : `${t.questions.length} questions`;
+
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-white text-[#1f1f1f] text-[13px] font-semibold">
+                ${idx + 1}
+              </span>
+              <span class="px-2.5 py-0.5 rounded-full bg-white text-[#444746] text-[12px] font-medium">
+                ${badgeText}
+              </span>
+            </div>
+            <h2 class="text-[18px] font-semibold text-[#1f1f1f] group-hover:text-[#041e49] transition-colors">
+              ${t.name}
+            </h2>
+            <p class="text-[13.5px] text-[#444746] mt-1 leading-relaxed">
+              ${t.description}
+            </p>
+          </div>
+          <div class="pt-3 border-t border-[#e0e3e7] flex items-center justify-between gap-2">
+            <span class="text-[12.5px] text-[#5f6368] truncate">$${t.formulaTag}$</span>
+            <span class="inline-flex items-center gap-1 px-3.5 py-1 rounded-full bg-[#a8c7fa] group-hover:bg-[#91b8f9] text-[#041e49] text-[12.5px] font-semibold shrink-0 transition">
+              Start
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
+            </span>
+          </div>
+        `;
+
+        card.addEventListener("click", () => {
+          startTopicSession(key, false);
+        });
+
+        topicCardsGridEl.appendChild(card);
+      });
+
+      typesetMath(startScreenViewEl);
+    }
+
+    // Start or extend a 10-question session for the chosen topic
+    function startTopicSession(topicId, advanceBatch) {
+      activeTopicId = topicId;
+      const topicObj = quizData.topics[topicId];
+      const totalQ = topicObj.questions.length;
+      const prog = topicProgress[topicId];
+
+      // Initialize sequential order (1..10 first, then 11..20 on extend)
+      if (prog.order.length === 0) {
+        prog.order = Array.from({ length: totalQ }, (_, i) => i);
+      }
+
+      if (advanceBatch) {
+        prog.batchIndex += 1;
+        // Once all 20 questions have been practiced, shuffle a fresh 10-question review pool
+        if (prog.batchIndex * 10 >= totalQ) {
+          prog.order = shuffleIndices(totalQ);
+        }
+      }
+
+      const startOffset = (prog.batchIndex * 10) % totalQ;
+      const sliceIndices = prog.order.slice(startOffset, startOffset + 10);
+      activeQuestions = sliceIndices.map(i => topicObj.questions[i]);
+
+      // Reset current 10-question round state
+      currentIndex = 0;
+      userAnswers = {};
+      hintVisible = {};
+      showAllRationales = {};
+
+      // Update header labels
+      activeTopicTitleEl.textContent = topicObj.name;
+      const roundNum = prog.batchIndex + 1;
+      if (prog.batchIndex === 0) {
+        activeBatchSubtitleEl.textContent = `Round 1 • Questions 1–10 of ${totalQ}`;
+      } else if (prog.batchIndex === 1) {
+        activeBatchSubtitleEl.textContent = `Extended Practice • Questions 11–20 of ${totalQ}`;
+      } else {
+        activeBatchSubtitleEl.textContent = `Extended Mixed Review • Round ${roundNum}`;
+      }
+
+      // Switch screens
+      startScreenViewEl.classList.add("hidden");
+      quizShellViewEl.classList.remove("hidden");
+      quizShellViewEl.classList.add("flex");
+      showQuizView();
+    }
+
+    function returnToStartScreen() {
+      quizShellViewEl.classList.add("hidden");
+      quizShellViewEl.classList.remove("flex");
+      startScreenViewEl.classList.remove("hidden");
+      renderStartScreen();
+    }
+
+    function getTallies() {
+      let correct = 0;
+      let wrong = 0;
+      Object.entries(userAnswers).forEach(([qIdx, optIdx]) => {
+        if (activeQuestions[qIdx].options[optIdx].isCorrect) {
+          correct++;
+        } else {
+          wrong++;
+        }
+      });
+      return { correct, wrong };
+    }
+
+    // Render 10-segment progress bar + live wrong/correct badges
+    function renderProgressHeader() {
+      const { correct, wrong } = getTallies();
+      progressCounterEl.textContent = `${currentIndex + 1} / ${activeQuestions.length}`;
+      correctCountBadgeEl.textContent = correct;
+      wrongCountBadgeEl.textContent = wrong;
+
+      segmentBarEl.innerHTML = "";
+      activeQuestions.forEach((q, idx) => {
+        const answeredOpt = userAnswers[idx];
+        const isAnswered = answeredOpt !== undefined;
+        const isCorrect = isAnswered && q.options[answeredOpt].isCorrect;
+        const isCurrent = idx === currentIndex && !quizMainViewEl.classList.contains("hidden");
+
+        const segBtn = document.createElement("button");
+        segBtn.type = "button";
+        segBtn.setAttribute("aria-label", `Question ${idx + 1}`);
+        segBtn.className = "group flex flex-col items-center gap-1 pt-0.5 pb-1 cursor-pointer focus:outline-none";
+
+        let iconHtml = `<span class="h-3 flex items-center justify-center opacity-0">·</span>`;
+        let barColor = isCurrent ? "bg-[#1a73e8]" : "bg-[#e0e3e7] group-hover:bg-[#c4c7c5]";
+
+        if (isAnswered) {
+          if (isCorrect) {
+            iconHtml = `
+              <span class="h-3 flex items-center justify-center text-[#1e8e3e]">
+                <svg class="w-2.5 h-2.5 stroke-[2.8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+              </span>`;
+            barColor = isCurrent ? "bg-[#1e8e3e] ring-2 ring-[#1e8e3e]/25" : "bg-[#1e8e3e]";
+          } else {
+            iconHtml = `
+              <span class="h-3 flex items-center justify-center text-[#d93025]">
+                <svg class="w-2.5 h-2.5 stroke-[2.8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round">
+                  <line x1="18" y1="6" x2="6" y2="18" />
+                  <line x1="6" y1="6" x2="18" y2="18" />
+                </svg>
+              </span>`;
+            barColor = isCurrent ? "bg-[#d93025] ring-2 ring-[#d93025]/25" : "bg-[#d93025]";
+          }
+        }
+
+        segBtn.innerHTML = `
+          ${iconHtml}
+          <span class="w-full h-[5px] rounded-full transition-all ${barColor}"></span>
+        `;
+
+        segBtn.addEventListener("click", () => {
+          currentIndex = idx;
+          showQuizView();
+        });
+
+        segmentBarEl.appendChild(segBtn);
+      });
+    }
+
+    // Render current question & 4 option cards
+    function renderQuestionCard() {
+      const q = activeQuestions[currentIndex];
+      const chosenIdx = userAnswers[currentIndex];
+      const isLocked = chosenIdx !== undefined;
+      const expandAll = !!showAllRationales[currentIndex];
+
+      questionLabelEl.textContent = `Question ${currentIndex + 1}`;
+      questionPromptEl.innerHTML = q.prompt;
+
+      // Hint drawer
+      hintTextEl.innerHTML = q.hint;
+      if (hintVisible[currentIndex]) {
+        hintBoxEl.classList.remove("hidden");
+        hintToggleLabelEl.textContent = "Hide Hint";
+      } else {
+        hintBoxEl.classList.add("hidden");
+        hintToggleLabelEl.textContent = "Show Hint";
+      }
+
+      // Show "Show all option explanations" toggle once answered
+      if (isLocked) {
+        toggleAllRationalesBtnEl.classList.remove("hidden");
+        toggleAllRationalesBtnEl.textContent = expandAll
+          ? "Hide unselected explanations"
+          : "Show all option explanations";
+      } else {
+        toggleAllRationalesBtnEl.classList.add("hidden");
+      }
+
+      // Render 4 options
+      optionsListEl.innerHTML = "";
+      q.options.forEach((opt, idx) => {
+        const isChosen = chosenIdx === idx;
+        const showAsCorrect = isLocked && opt.isCorrect;
+        const showAsWrong = isLocked && isChosen && !opt.isCorrect;
+        const showRationale = isLocked && (showAsCorrect || showAsWrong || expandAll);
+
+        const card = document.createElement("button");
+        card.type = "button";
+        card.disabled = isLocked;
+        card.setAttribute("role", "radio");
+        card.setAttribute("aria-checked", isChosen ? "true" : "false");
+
+        let cardBg = "bg-[#f1f3f4]";
+        if (showAsCorrect) {
+          cardBg = "bg-[#e6f4ea] border border-[#ceead6]";
+        } else if (showAsWrong) {
+          cardBg = "bg-[#fce8e6] border border-[#fad2cf]";
+        } else {
+          cardBg = "bg-[#f1f3f4] border border-transparent";
+        }
+
+        let cardClasses = `w-full text-left rounded-2xl px-5 py-4 transition-all ${cardBg} `;
+        if (!isLocked) {
+          cardClasses += "hover:bg-[#e8eaed] active:scale-[0.998] cursor-pointer";
+        } else {
+          cardClasses += "cursor-default";
+        }
+
+        // Right-side status badge
+        let rightBadgeHtml = "";
+        if (showAsCorrect) {
+          rightBadgeHtml = `
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#c4eed0] text-[#0f5223] text-[12.5px] font-medium shrink-0">
+              <svg class="w-3.5 h-3.5 stroke-[2.5]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              Correct answer
+            </span>`;
+        } else if (showAsWrong) {
+          rightBadgeHtml = `
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#f9dedc] text-[#8c1d18] text-[12.5px] font-medium shrink-0">
+              <svg class="w-3.5 h-3.5 stroke-[2.5]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round">
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+              </svg>
+              Incorrect
+            </span>`;
+        }
+
+        const yourAnswerTag = isChosen
+          ? `<span class="text-[13px] font-normal text-[#5f6368] ml-2">(Your answer)</span>`
+          : "";
+
+        const explanationHtml = showRationale
+          ? `<div class="mt-2.5 text-[14px] font-normal text-[#3c4043] leading-[1.55]">
+               ${opt.rationale}
+             </div>`
+          : "";
+
+        card.className = cardClasses;
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-3">
+            <div class="text-[15px] leading-snug text-[#1f1f1f]">
+              <span class="${isChosen || showAsCorrect ? "font-semibold" : "font-normal"} mr-2">${opt.label}.</span>
+              <span class="${isChosen || showAsCorrect ? "font-medium" : "font-normal"}">${opt.text}</span>
+              ${yourAnswerTag}
+            </div>
+            ${rightBadgeHtml}
+          </div>
+          ${explanationHtml}
+        `;
+
+        if (!isLocked) {
+          card.addEventListener("click", () => {
+            userAnswers[currentIndex] = idx;
+            renderAll();
+          });
+        }
+
+        optionsListEl.appendChild(card);
+      });
+
+      backBtnEl.disabled = currentIndex === 0;
+      nextBtnEl.textContent = currentIndex === activeQuestions.length - 1 ? "Finish" : "Next";
+
+      typesetMath(quizMainViewEl);
+    }
+
+    function showQuizView() {
+      summaryViewEl.classList.add("hidden");
+      summaryViewEl.classList.remove("flex");
+      quizMainViewEl.classList.remove("hidden");
+      quizMainViewEl.classList.add("flex");
+      bottomNavBarEl.classList.remove("hidden");
+      renderAll();
+    }
+
+    function showSummaryView() {
+      quizMainViewEl.classList.add("hidden");
+      quizMainViewEl.classList.remove("flex");
+      bottomNavBarEl.classList.add("hidden");
+      summaryViewEl.classList.remove("hidden");
+      summaryViewEl.classList.add("flex");
+      renderProgressHeader();
+
+      const topicObj = quizData.topics[activeTopicId];
+      const prog = topicProgress[activeTopicId];
+      const { correct, wrong } = getTallies();
+      const answeredCount = correct + wrong;
+      const accuracy = Math.round((correct / activeQuestions.length) * 100);
+
+      document.getElementById("summaryTopicTag").textContent = `${topicObj.name} • Round ${prog.batchIndex + 1}`;
+      document.getElementById("summaryScoreText").textContent = `${correct} / ${activeQuestions.length}`;
+      document.getElementById("summaryAccuracyText").textContent = `${accuracy}%`;
+
+      // Update Extend Practice label based on remaining unseen questions
+      const extendLabelEl = document.getElementById("extendPracticeLabel");
+      if (prog.batchIndex === 0) {
+        extendLabelEl.textContent = "Extend Practice (+10 New Questions)";
+      } else {
+        extendLabelEl.textContent = "Extend Practice (+10 More Questions)";
+      }
+
+      const msgEl = document.getElementById("summaryMessage");
+      if (answeredCount < activeQuestions.length) {
+        msgEl.textContent = `You have answered ${answeredCount} of ${activeQuestions.length} questions so far. Click any question below to continue or review, or extend your practice with 10 new questions.`;
+      } else if (correct === activeQuestions.length) {
+        msgEl.textContent = `Outstanding! 10/10 on ${topicObj.shortName}. Extend your practice with 10 fresh questions or switch topics.`;
+      } else {
+        msgEl.textContent = "Click any question below to jump back and review its step-by-step rationale, or extend your practice with 10 new questions.";
+      }
+
+      const reviewListEl = document.getElementById("summaryReviewList");
+      reviewListEl.innerHTML = "";
+
+      activeQuestions.forEach((q, idx) => {
+        const chosenIdx = userAnswers[idx];
+        const isAnswered = chosenIdx !== undefined;
+        const isCorrect = isAnswered && q.options[chosenIdx].isCorrect;
+
+        const row = document.createElement("button");
+        row.type = "button";
+        row.className = "w-full text-left px-4 py-3 rounded-2xl bg-white hover:bg-[#f1f3f4] border border-[#e0e3e7] transition flex items-center justify-between gap-3 cursor-pointer";
+
+        let pillHtml = `<span class="px-2.5 py-0.5 rounded-full bg-[#f1f3f4] text-[#5f6368] text-[12px] font-medium shrink-0">Unanswered</span>`;
+        if (isAnswered) {
+          pillHtml = isCorrect
+            ? `<span class="px-2.5 py-0.5 rounded-full bg-[#e6f4ea] text-[#0f5223] text-[12px] font-medium shrink-0">✓ Correct</span>`
+            : `<span class="px-2.5 py-0.5 rounded-full bg-[#fce8e6] text-[#8c1d18] text-[12px] font-medium shrink-0">✕ Incorrect</span>`;
+        }
+
+        row.innerHTML = `
+          <div class="min-w-0 pr-2">
+            <div class="text-[12px] font-semibold text-[#5f6368]">Question ${idx + 1}</div>
+            <div class="text-[14px] text-[#1f1f1f] truncate mt-0.5">${q.prompt}</div>
+          </div>
+          ${pillHtml}
+        `;
+
+        row.addEventListener("click", () => {
+          currentIndex = idx;
+          showQuizView();
+        });
+
+        reviewListEl.appendChild(row);
+      });
+
+      typesetMath(summaryViewEl);
+    }
+
+    function renderAll() {
+      renderProgressHeader();
+      renderQuestionCard();
+    }
+
+    // Helper for clipboard copy with toast notification
+    const toastBannerEl = document.getElementById("toastBanner");
+    let toastTimer = null;
+    function copyTextWithToast(text, label) {
+      const temp = document.createElement("textarea");
+      temp.value = text;
+      temp.style.position = "fixed";
+      temp.style.opacity = "0";
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand("copy");
+        toastBannerEl.textContent = label;
+        toastBannerEl.classList.remove("opacity-0");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastBannerEl.classList.add("opacity-0");
+        }, 2200);
+      } catch (e) {
+        // Silent fallback
+      }
+      document.body.removeChild(temp);
+    }
+
+    // Event Listeners
+    hintToggleBtnEl.addEventListener("click", () => {
+      hintVisible[currentIndex] = !hintVisible[currentIndex];
+      renderQuestionCard();
+    });
+
+    toggleAllRationalesBtnEl.addEventListener("click", () => {
+      showAllRationales[currentIndex] = !showAllRationales[currentIndex];
+      renderQuestionCard();
+    });
+
+    backBtnEl.addEventListener("click", () => {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderAll();
+      }
+    });
+
+    nextBtnEl.addEventListener("click", () => {
+      if (currentIndex < activeQuestions.length - 1) {
+        currentIndex++;
+        renderAll();
+      } else {
+        showSummaryView();
+      }
+    });
+
+    summaryLinkBtnEl.addEventListener("click", showSummaryView);
+    document.getElementById("returnToQuestionsBtn").addEventListener("click", showQuizView);
+    document.getElementById("changeTopicTopBtn").addEventListener("click", returnToStartScreen);
+    document.getElementById("chooseAnotherTopicBtn").addEventListener("click", returnToStartScreen);
+
+    // Extend Practice (+10 New Questions)
+    document.getElementById("extendPracticeBtn").addEventListener("click", () => {
+      if (activeTopicId) {
+        startTopicSession(activeTopicId, true);
+      }
+    });
+
+    // Initialize Start Screen on load
+    window.addEventListener("load", () => {
+      renderStartScreen();
+    });
+  </script>
+</body>
+</html>
